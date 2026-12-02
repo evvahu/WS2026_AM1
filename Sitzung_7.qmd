@@ -14,6 +14,134 @@ editor: source
 bibliography: references.bib
 ---
 
+## Übersicht
+
+1. Rückblick
+2. kategoriale Prädiktorvariablen
+3. Interaktionen
+4. (Modulprüfung)
+
+## Rückblick
+
+### Multiple Regression: Von einer zu mehreren Prädiktorvariablen
+
+$y = b_{0} + b_{1}\text{Log10Freq} + b_{2}\text{Wortlänge} + e$
+
+
+::: incremental
+- Was bedeutet $b_{0}$?
+- Was bedeutet $b_{1}$?
+- Was bedeutet $b_{2}$?
+:::
+
+::: {.notes}
+- b0: vorhergesagter Wert wenn Log10Freq = 0 und Wortlänge = 0
+- b1: Koeffizient der Worthäufigkeit, wenn b2 konstant gehalten wird 
+- b2: Koeffizient der Wortlänge, wenn b1 konstant gehalten wird
+
+:::
+
+-------------------------
+
+### Lineare Regression: Modellanforderungen
+
+1. Residuen: Normalität und Homoskedastizität
+2. Kollinearität
+
+-------------------------
+
+#### Residuen: Normalität und Residuen
+
+- Residuen sollen normalverteilt sein ([Normalität]{.important}) 
+- ihre Varianz soll konstant sein ([Homoskedastizität]{.important})
+
+![Figure 4.4 in @winterbodo, p.75](images/homosk_norm_winter.png)
+
+
+-------------------------
+
+#### Kollinearität
+
+- Wenn zwei oder mehrere Prädiktorvariablen (fast) die gleiche Information enthalten, sprechen wir von [Kollinearität]{.important}
+- In anderen Worten, wenn zwei Prädiktorvariablen stark miteinander korrelieren
+
+
+-------------------------
+
+**Pearsons's *r***
+
+- wie viel der Änderung in *y*-Standardwerten durch die Veränderung in *y*-Standardwerten bedingt ist 
+- zeigt die [Kovarianz]{.important} zweier Variablen, den linearen Zusammenhang zweier Variablen. In anderen Worten, in welchem Ausmaß zwei Variablen zusammen variieren
+- Von -1 bis 1
+
+:::{.r-stack}
+$\rho_{x,y} = \frac{cov(X,Y)}{\sigma_{X} \sigma_{Y}}$
+:::
+:::{.r-stack}
+$cov(X,Y) = \sum_{i=1}^n(x_{i} - \bar{x})(y_{i}-\bar{y})$
+:::
+
+[bezüglich Kovarianz, siehe Varianz in Sitzung 3]{.absolute bottom=10}
+
+```{r}
+#| echo: false
+library(tidyverse)
+library(patchwork)
+library(broom)
+x1 <- rnorm(50)
+x2 <- x1
+x2[30] <- -1
+x2[50] <- 2
+
+x3 <- x1
+x3[0:20] <- rnorm(20)
+x4 <- rnorm(50)
+
+```
+
+-------------------------
+
+#### Kollinearität
+
+```{r}
+wrap_plots(
+data.frame(x1 = x1, x2 = x2, x3 = x3, x4=x4) |> 
+    ggplot(aes(x=x1, y=x1)) + 
+    geom_point() + 
+    ggtitle(paste('r = ', round(cor(x1,x1),2), sep='')) + 
+    theme_bw(), 
+
+data.frame(x1 = x1, x2 = x2, x3 = x3, x4=x4) |> 
+    ggplot(aes(x=x1, y=-x1)) + 
+    geom_point() + 
+    ggtitle(paste('r = ', round(cor(x1,-x1),2), sep='')) + 
+    theme_bw(), 
+
+data.frame(x1 = x1, x2 = x2, x3 = x3, x4=x4) |> 
+    ggplot(aes(x=x1, y=x2)) + 
+    geom_point() + 
+    ggtitle(paste('r = ', round(cor(x1,x2),2), sep='')) + 
+    theme_bw(), 
+
+
+data.frame(x1 = x1, x2 = x2, x3 = x3, x4=x4) |> 
+    ggplot(aes(x=x1, y=x3)) + 
+    geom_point() + 
+    ggtitle(paste('r = ', round(cor(x1,x3),2), sep='')) + 
+    theme_bw(), 
+
+data.frame(x1 = x1, x2 = x2, x3 = x3, x4=x4) |> 
+    ggplot(aes(x=x1, y=x4)) + 
+    geom_point() + 
+    ggtitle(paste('r = ', round(cor(x1,x4),2), sep='')) + 
+    theme_bw())
+
+```
+
+
+
+-------------------------
+
 ## Kategoriale Prädiktorvariablen
 
 Wie können wir kategoriale Prädiktorvariablen im Modell hinzufügen?
@@ -60,7 +188,67 @@ data_gibson |>
     summarise(mean = mean(rawRT), sd = sd(rawRT), .by='condition')
 ```
 
+
+
 --------------------------
+
+
+### Beispiel: Verarbeiten von Relativsätzen
+
+::::{.columns}
+:::{.column width="40%"}
+Als Verteilung:
+
+::: {style="font-size: 80%;"}
+
+Objektrelativsätze: $lz = Normal(471, \sigma)$
+
+Subjektrelativsätze: $lz = Normal(471-102, \sigma)$
+:::
+::: 
+:::{.column width="60%"}
+
+
+
+
+:::
+::::
+
+--------------------------------------
+
+### Beispiel: Verarbeiten von Relativsätzen
+
+::::{.columns}
+:::{.column width="40%"}
+Als Verteilung:
+
+::: {style="font-size: 80%;"}
+
+Objektrelativsätze: $lz = Normal(471, \sigma)$
+
+Subjektrelativsätze: $lz = Normal(471-102, \sigma)$
+:::
+::: 
+:::{.column width="60%"}
+
+Als lineare Funktion:
+
+::: {style="font-size: 80%;"}
+
+$lz = 471 + \epsilon$
+
+$lz = 471 - 102 + \epsilon$
+
+(Durchschnittslesezeit: ohne $\epsilon$))
+
+:::
+
+
+
+:::
+::::
+
+--------------------------------------
 
 ### Beispiel: Verarbeiten von Relativsätzen
 
@@ -173,6 +361,13 @@ m1.lz
 
 [Was bedeutet der $y$-Achsenabschnitt (*Intercept*), was die Steigung (*conditionsubjgap*)?]{style="font-size: 85%; "}
 
+
+::: {.notes}
+-  $y$-Achsenabschnitt: Mittelwert wenn subjgap = 0, also Mittelwert des objgaps
+- Steigung (*conditionsubjgap*): wie sich die LZ ändert wenn conditionsubj=1 ist
+
+:::
+
 --------------------------
 
 ### Beispiel: Verarbeiten von Relativsätzen
@@ -195,7 +390,14 @@ m1.lz
 
 [Was bedeutet der $y$-Achsenabschnitt (*Intercept*), was die Steigung (*conditionsubjgap*)?]{style="font-size: 85%; "}
 
-[[Achtung]{.highlight}, in dieser Form ist das Modell noch nicht adäquat. Wieso lernen wir in zwei Wochen (09.12.2026)]{style="font-size: 80%; "}
+[[Achtung]{.highlight}, in dieser Form ist das Modell noch nicht ideal. Wieso lernen wir noch.]{style="font-size: 80%; "}
+
+
+::: {.notes}
+-  $y$-Achsenabschnitt: Mittelwert wenn objgap = 0, also Mittelwert des subjgap
+- Steigung (*conditionsubjgap*): wie sich die LZ ändert wenn conditionobj=1 ist
+
+:::
 
 --------------------------
 
@@ -298,7 +500,7 @@ $lz_{Objekt} = 420.22 + (-51.14 \times -1) = 471.36$
 
 ### Kategoriale Prädiktorvariablen mit mehr als zwei Levels
 
-Datensatz von @winterbodo: Wie werden Adjektive unterschiedlicher Sinne (z.B. Geruch) bewertet (*emotional valence rating*)?
+Datensatz von @warriner2013: Wie werden Adjektive unterschiedlicher Sinne (z.B. Geruch) bewertet (*emotional valence rating*)?
 
 ```{r}
 #| echo: false
@@ -360,3 +562,369 @@ Die allgemeine Formel:
 $val = \beta_{0} + (\beta_{1}\times \text{condition}_{1}) + ... (\beta_{n}\times \text{condition}_{n}) + \epsilon$ 
 
 :::
+
+
+------------------------
+
+### Kategoriale und numerische Prädiktorvariablen 
+
+```{r}
+#| echo: true
+
+data_winter <- data_winter |>
+    mutate(word_length = nchar(Word))
+m5.val <- lm(Val ~ 1 + DominantModality + word_length, data = data_winter)
+
+
+tidy(m5.val) |> select(term, estimate)
+
+
+```
+
+::: {style="font-size:80%; "}
+$val = 5.51 + (-0.182 \times \text{Smell}) + (-0.140 \times \text{Sound})$
+$+ (0.162 \times \text{Taste}) + (-0.0433 \times \text{Touch}) + (0.0156 \times Wortlänge)$
+:::
+
+
+
+Was bedeuten die Koeffizienten, besonders der `Intercept`, jetzt?
+
+::: {.notes}
+- b0 (5.51): wenn Wortlänge - und Modality = Sight ist
+
+
+:::
+
+--------------------------
+
+## Interaktionen
+
+::::{.columns}
+:::{.column width="70%"}
+Was ist eine [Interaktion]{.important}?
+
+::: {style="font-size:80%; "}
+
+- wenn der Einfluss eines Prädiktors auf die Antwortvariable von einem anderen Prädiktor abhängt
+- Beispiel Pflanzenwachstum [@mcelreath2018statistical]:
+    - Wie stark hängt Pflanzenwachstum (=Antwortvariable) von Wasseraufnahme (Prädiktor 1) und Sonnenexposition (Prädiktor 2) ab?
+    - nur wenn sowohl Prädiktor 1 und Prädiktor 2 vorkommen, beeinflussen sie den Pflanzenwachstum
+    - zwischen Prädiktor 1 und Prädiktor 2 herrscht also eine Interaktion vor
+:::
+:::
+:::{.column width="30%"}
+
+![Von [Wikipedia](https://de.wikipedia.org/wiki/Pflanzenwachstum#/media/Datei:General_Grant_Tree_in_Kings_Canyon_National_Park.jpg), abgerufen 27.11.2026](images/Riesen_mammutbaum.jpg){height="500"}
+:::
+::::
+
+
+--------------------------
+
+
+## Interaktionen
+
+
+Was ist eine [Interaktion]{.important}?
+
+::: {style="font-size:80%; "}
+
+Ein linguistisches Beispiel: 
+
+- Frage: Verstehen drei- und fünfjährige Kinder Passivsätze?
+- Antwortvariable: *Accuracy* 
+- Prädiktorvariablen: *Struktur* (Aktiv und Passiv) und *Alter* (Drei- und Fünfjährige)
+
+Wieso könnte es hier angebracht sein, eine Interaktion zwischen *Struktur* und *Alter* einzufügen? 
+
+:::
+
+
+--------------------
+
+## Interaktionen
+
+**zwei Prädiktorvariablen**
+
+$y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + e$
+
+
+**zwei Prädiktorvariablen + Interaktion**
+
+$y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + b_{3}(x_{1} \times x_{2}) +  e$
+
+
+----------------------------------
+
+### Interaktionen: Einfluss auf die Ikonizität von Wörtern
+
+Datensatz von @winter2017: Sagen *Sensory Experience Rating* und Wordkategorie (Nomen vs. Verben) die Ikonizität von Wörtern vorher?
+
+```{r}
+#| echo: true
+data_icon <- read.csv('datasets/winter_2017_iconicity.csv') |>
+    filter(POS %in% c('Verb', 'Noun')) |>
+    filter(!is.na(SER)) 
+
+head(data_icon)
+```
+
+----------------------------------
+
+### Interaktionen: Einfluss auf die Ikonizität von Wörtern
+
+```{r}
+data_icon |>
+    ggplot(aes(x=SER, y=Iconicity)) + 
+    geom_point(color = '#089e8fc9') + 
+    geom_smooth(method='lm', se = F, color='#0b544dc9') + 
+    facet_wrap(~POS) + 
+    labs(x='Sensory Experience Rating') + 
+    theme_bw()
+
+```
+
+*Sensory Experience Rating* hat einen unterschiedlichen Einfluss auf Ikonizität abhängig von der Wortkategorie, was auf eine Interaktion hinweist
+
+----------------------------------
+
+### Interaktionen: Einfluss auf die Ikonizität von Wörtern
+
+
+::::{.columns}
+:::{.column}
+**Ohne Interaktion**
+
+
+```{r}
+#| echo: true
+
+m6.icon <- lm(Iconicity ~ 1 + POS + SER, data = data_icon)
+tidy(m6.icon) |> select(term, estimate)
+```
+
+:::
+:::{.column}
+**Mit Interaktion**
+```{r}
+#| echo: true
+
+m7.icon <- lm(Iconicity ~ 1 + POS * SER, data = data_icon)
+tidy(m7.icon) |> select(term, estimate)
+```
+
+:::
+::::
+
+
+Welchen Ikonizitätswert prognostizieren diese beiden Modelle für ein Verb mit einem *SER*-Wert von 2.55?
+
+::: {style="font-size:80%; "}
+Zur Erinnerung:
+
+- zwei Prädiktorvariablen: $y = b_{0} + b_{1}x_{1} + b_{2}x_{2}$
+- plus Interaktion: $y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + b_{3}(x_{1} \times x_{2})$
+:::
+
+----------------------------------
+
+### Interaktionen: Einfluss auf die Ikonizität von Wörtern
+
+Für Modell 1 rechnen wir:
+
+::: {style="font-size:85%; "}
+$y = -0.119 + 0.602 \times \text{POSVerb} + 0.233 \times SER$
+
+$= -0.119 + 0.602 + 0.233 \times 2.55 = 1.077$
+:::
+
+Für Modell 2 rechnen wir:
+
+::: {style="font-size:85%; "}
+$y = 0.274 + -0.955 \times \text{POSVerb} + 0.118 \times SER +0.508 (\text{POSVerb} \times SER)$
+
+$= 0.274 + (-0.955) + 0.118 \times 2.55 + 0.508 \times 1 \times 2.55 = 0.92$
+:::
+
+[Was bedeuten $b_{0}$,$b_{1}$ und $b_{2}$ im Modell mit der Interaktion und wie unterscheiden sie sich von dem Modell ohne Interaktion? Was bedeutet der Koeffizient $b_{3}$?]{.absolute bottom=100}
+
+
+::: {.notes}
+- SER b1-slope: slope of sensory experience only for nouns
+- POSVerb effect is the noun-verb difference only for words with 0 sensory experience. 
+    - bedeutet aber nicht dass Nomen mehr "iconic" sind
+    - ist abhängig davon wo in der SER-Skala man befindet sich, hier bei 0 
+- "slope" adjustment term, positiv bedeutet dass er steiler ist für Verben 
+:::
+
+## Interaktionen
+
+### Interaktion zwischen numerischen Prädiktoren
+
+Noch einmal Reaktionszeit  aus dem *English Lexicon Project* [@balota2007english]
+
+```{r}
+#| echo: false
+
+word_rts <- read.csv('datasets/ELP_frequency.csv', sep='\t') |>
+    mutate(length = nchar(Word))
+
+word_rts <- word_rts |>
+    mutate(centered = length - mean(word_rts$length)) |>
+    mutate(length_cat = ifelse(centered < 0, 'lang', 'kurz'))
+
+word_rts_kurz <- filter(word_rts, length_cat == 'kurz')
+word_rts_lang <- filter(word_rts, length_cat == 'lang')
+m8.kurz <- lm(RT ~ 1 + Log10Freq, data = word_rts_kurz)
+m8.lang <- lm(RT ~ 1 + Log10Freq, data = word_rts_lang)
+
+wrap_plots(
+word_rts_kurz |>
+    ggplot(aes(x=Log10Freq, y=RT)) + 
+    geom_point(color = '#089e8fc9') + 
+    geom_smooth(method='lm', se = F, color='#0b544dc9') + 
+    labs(x='Worthäufigkeit', y='Reaktionszeit') + 
+    ggtitle(paste('kurze Wörter (kürzer als der Durchschnitt),','slope=', round(coef(m8.kurz)[[2]],2), sep=' ')) +
+    theme_bw(),
+word_rts_lang |>
+    ggplot(aes(x=Log10Freq, y=RT)) + 
+    geom_point(color = '#089e8fc9') + 
+    geom_smooth(method='lm', se = F, color='#0b544dc9') + 
+    labs(x='Worthäufigkeit', y='Reaktionszeit') + 
+    ggtitle(paste('lange Wörter (länger als der Durchschnitt),','slope=', round(coef(m8.lang)[[2]],2), sep=' ')) +
+    theme_bw())
+
+```
+
+
+--------------------------------
+
+### Interaktion zwischen numerischen Prädiktoren
+
+```{r}
+#| echo: true
+
+m8.rt.nointer <- lm(log(RT,10) ~ 1 + length + Log10Freq,data=word_rts)
+m8.rt <- lm(log(RT,10) ~ 1 + length*Log10Freq,data=word_rts)
+tidy(m8.rt) |> select(term, estimate)
+```
+
+$lz = 2,85 + 0,0122 \times \text{Wortlänge} + -0,0271 \times \text{Log10Freq} +$ 
+
+$-0,00159 (\text{Wortlänge} \times \text{Log10Freq})$
+
+
+
+[Wie interpretiert man die Koeffizienten dieses Modells?]{.absolute bottom=50}
+
+
+::: {.notes}
+- Intercept: Länge = 0, Logfrequenz = 0
+- b1: lz wenn Freq = 0
+- b2: lz wenn Länge = 0
+- b3: wenn beide zunehmen: Lz = länger
+- Effekt von LogFreq verkleinert sich wenn Wortlänge lang ist 
+:::
+
+
+--------------------------------
+
+### Interaktion zwischen numerischen Prädiktoren
+
+![[@winterbodo, S. 150]](images/interaction_winter.png)
+
+## Modulprüfung
+
+Dieser Kurs wird in zwei Bachelor-Modulen angeboten: *AM1* und *SM1*
+Umfang der Arbeit hängt vom Modul ab. 
+
+- AM1: "Schriftliche Prüfung: Kurze Hausarbeit zu einem Thema des Seminars (3000 Wörter)."
+- SM1: "Schriftliche Prüfung: Hausarbeit (5000 Wörter), die im Anschluss an eines der beiden Seminare
+geschrieben werden kann."
+
+
+
+## Modulprüfung
+
+### Themenwahl
+
+relativ frei, solange das Thema was mit Quantitativer Linguistik und/oder statistichen Methoden zu tun hat. 
+
+Hier einige konkrete Ideen:
+
+- praktische Arbeit
+- Lektürenarbeit
+
+--------------------
+
+
+### Themenwahl
+
+#### "praktische" Arbeit
+
+**Möglichkeit 1**: ähnlich wie in der Projektarbeit, eine Analyse eines Artikels eurer Wahl "reproduzieren" oder eine andere Analyse anwenden
+
+**Möglichkeit 2** (eher für SM1): eine Fragestellung erarbeiten und Daten, um die Fragestellung zu beantworten, selber zusammenstellen; deskriptive Beschreibung der Daten, statistisches Modell: freiwillig
+
+
+[**Abgabeformat**: R-Skript und kurzer Report (muss nicht 3000 bzw. 5000 Wörter lange sein)]{.absolute bottom=50}
+
+
+--------------------
+
+### Themenwahl
+
+#### Lektürenarbeit 
+
+- quantitatives Thema in der Linguistik behandeln
+- unterschiedliche Artikel und deren Resultate & statistische Modelle vergleichen 
+- klare Fragestellung ist wichtig
+
+
+[**Abgabeformat**: komplette Hausarbeit (3000/5000 Wörter lang)]{.absolute bottom=50}
+
+
+------------
+
+### Themenwahl
+
+#### "praktische" Arbeit
+
+Teilnahme am [*Hackathon*](https://sites.google.com/view/worela2/hackathon) der im Rahmen von der Konferenz *WoReLa 2* hier in Köln organisiert wird. 
+
+
+::: {style="font-size: 80%;"}
+
+- Reproduzieren von ausgelesenen Studien zum Thema *Language Learning*
+- Wann? 7.7.2027
+- Teilnehmer\*innen: Linguistikstudierende und Wissenschaftler\*innen in allen Etappen ihrer Laufbahn mit ein wenig Erfahrung in R, Python oder einer anderen Programmiersprache und Interesse in Forschung zu *Language Learning*
+- im Team (entweder werdet ihr zugeordnet oder ihr könnt euch als Team anmelden)
+- Report, der daraus entsteht, wird als Modulprüfung für beide Module anerkannt
+
+:::
+
+
+
+------------------------------------
+
+### Themenwahl
+
+- richtet euch frühzeitig mit Ideen an mich (am besten noch während des Semesters oder kurz nach Semesterende)
+- Abgabefrist für dieses Semester: 15. März 
+
+
+## Lernziele
+
+- wissen, wie man kategoriale Variablen als Prädiktoren in ein lineares Regressionsmodell einfügt
+- wissen, wie man die Koeffizienten von kategorialen Prädiktoren interpretiert
+- zwei Möglichkeiten von *Contrast Coding* kennen: *Treatment coding* und *Sum coding*
+- wissen, was Interaktionen sind, wie man sie modelliert und deren Koeffizienten interpretiert 
+
+## Nächstes Mal
+
+- Arbeitsblatt 6
+- 
+
+## References
+

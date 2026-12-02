@@ -622,6 +622,9 @@ Fragen?
 
 # Lernziele
 
+- wissen, wie man Multiple Lineare Regressionen anpasst und wie die Koeffizienten zu interpretieren sind
+- wissen, was die Modellanforderungen Normalität und Homoskedastizität der Residuen bedeuten. 
+- wissen, was Kollinearität bedeutet und die Auswirkungen davon auf die Interpretierbarkeit der Modelle kennen
 
 
 # Referenzen

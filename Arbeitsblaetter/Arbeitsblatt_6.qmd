@@ -1,0 +1,39 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Arbeitsblatt 6: Kategoriale Variablen und Interaktionen"
+author: "Eva Scheel"
+format:
+  pdf:
+    toc: false
+    number-sections: true
+    colorlinks: true
+bibliography: ../references.bib
+---
+
+
+## Informationen
+
+- **Abgabe**: bis spätestens am 8.12.2026, 24:00 per email an eva.scheel-huber\@uni-koeln.de
+- **Abgabeformat**: R-Skript, Dateiname: [NACHNAME]_AB6.R
+- **benötigte Daten**: winter_2017_iconicity.csv, auf [Sciebo](https://uni-koeln.sciebo.de/s/3Hkpqf8WEnnsydd) verfügbar
+
+
+# Datensatz
+
+In diesem Arbeitsblatt verwenden wir den Datensatz von der Studie von @winter2017, in der englischesprachige Personen die Ikonizität von Wörtern bewertet haben. 
+
+# Aufgaben
+
+## Aufgabe 1
+
+Sum coding 
+
+
+## Aufgabe 2
+
+
+
+
+
+# Quellen
+

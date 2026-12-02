@@ -231,6 +231,88 @@ Eva Scheel
 
   <p class="date">02. 12. 2026</p>
 </section>
+<section id="übersicht" class="slide level2">
+<h2>Übersicht</h2>
+<ol type="1">
+<li>Rückblick</li>
+<li>kategoriale Prädiktorvariablen</li>
+<li>Interaktionen</li>
+<li>(Modulprüfung)</li>
+</ol>
+</section>
+<section id="rückblick" class="slide level2">
+<h2>Rückblick</h2>
+<h3 id="multiple-regression-von-einer-zu-mehreren-prädiktorvariablen">Multiple Regression: Von einer zu mehreren Prädiktorvariablen</h3>
+<p><span class="math inline">\(y = b_{0} + b_{1}\text{Log10Freq} + b_{2}\text{Wortlänge} + e\)</span></p>
+<ul>
+<li class="fragment">Was bedeutet <span class="math inline">\(b_{0}\)</span>?</li>
+<li class="fragment">Was bedeutet <span class="math inline">\(b_{1}\)</span>?</li>
+<li class="fragment">Was bedeutet <span class="math inline">\(b_{2}\)</span>?</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>b0: vorhergesagter Wert wenn Log10Freq = 0 und Wortlänge = 0</li>
+<li>b1: Koeffizient der Worthäufigkeit, wenn b2 konstant gehalten wird</li>
+<li>b2: Koeffizient der Wortlänge, wenn b1 konstant gehalten wird</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<h3 id="lineare-regression-modellanforderungen">Lineare Regression: Modellanforderungen</h3>
+<ol type="1">
+<li>Residuen: Normalität und Homoskedastizität</li>
+<li>Kollinearität</li>
+</ol>
+</section>
+<section class="slide level2">
+
+<h4 id="residuen-normalität-und-residuen">Residuen: Normalität und Residuen</h4>
+<ul>
+<li>Residuen sollen normalverteilt sein (<span class="important">Normalität</span>)</li>
+<li>ihre Varianz soll konstant sein (<span class="important">Homoskedastizität</span>)</li>
+</ul>
+
+<img data-src="images/homosk_norm_winter.png" class="r-stretch quarto-figure-center"><p class="caption">Figure 4.4 in <span class="citation" data-cites="winterbodo">Winter (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span>, p.75</p></section>
+<section class="slide level2">
+
+<h4 id="kollinearität">Kollinearität</h4>
+<ul>
+<li>Wenn zwei oder mehrere Prädiktorvariablen (fast) die gleiche Information enthalten, sprechen wir von <span class="important">Kollinearität</span></li>
+<li>In anderen Worten, wenn zwei Prädiktorvariablen stark miteinander korrelieren</li>
+</ul>
+</section>
+<section class="slide level2">
+
+<p><strong>Pearsons’s <em>r</em></strong></p>
+<ul>
+<li>wie viel der Änderung in <em>y</em>-Standardwerten durch die Veränderung in <em>y</em>-Standardwerten bedingt ist</li>
+<li>zeigt die <span class="important">Kovarianz</span> zweier Variablen, den linearen Zusammenhang zweier Variablen. In anderen Worten, in welchem Ausmaß zwei Variablen zusammen variieren</li>
+<li>Von -1 bis 1</li>
+</ul>
+<div class="r-stack">
+<p><span class="math inline">\(\rho_{x,y} = \frac{cov(X,Y)}{\sigma_{X} \sigma_{Y}}\)</span></p>
+</div>
+<div class="r-stack">
+<p><span class="math inline">\(cov(X,Y) = \sum_{i=1}^n(x_{i} - \bar{x})(y_{i}-\bar{y})\)</span></p>
+</div>
+<p><span class="absolute" style="bottom: 10px; ">bezüglich Kovarianz, siehe Varianz in Sitzung 3</span></p>
+</section>
+<section class="slide level2">
+
+<h4 id="kollinearität-1">Kollinearität</h4>
+
+<img data-src="Sitzung_7_files/figure-revealjs/unnamed-chunk-2-1.png" width="960" class="r-stretch"></section>
 <section id="kategoriale-prädiktorvariablen" class="slide level2">
 <h2>Kategoriale Prädiktorvariablen</h2>
 <p>Wie können wir kategoriale Prädiktorvariablen im Modell hinzufügen?</p>
@@ -249,24 +331,53 @@ Eva Scheel
 <section class="slide level2">
 
 <h3 id="beispiel-verarbeiten-von-relativsätzen-1">Beispiel: Verarbeiten von Relativsätzen</h3>
-<div class="cell">
-<div class="cell-output cell-output-error">
-<pre><code>Error in `ggplot()`:
-! could not find function "ggplot"</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>data_gibson <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(rawRT), <span class="at">sd =</span> <span class="fu">sd</span>(rawRT), <span class="at">.by=</span><span class="st">'condition'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error in `summarise()`:
-! could not find function "summarise"</code></pre>
+
+<img data-src="Sitzung_7_files/figure-revealjs/unnamed-chunk-3-1.png" width="960" class="r-stretch"><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a>data_gibson <span class="sc">|&gt;</span></span>
+<span id="cb1-2"><a></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(rawRT), <span class="at">sd =</span> <span class="fu">sd</span>(rawRT), <span class="at">.by=</span><span class="st">'condition'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  condition     mean       sd
+1    objgap 471.3601 464.4060
+2   subjgap 369.0744 177.2674</code></pre>
 </div>
 </div>
 </section>
 <section class="slide level2">
 
 <h3 id="beispiel-verarbeiten-von-relativsätzen-2">Beispiel: Verarbeiten von Relativsätzen</h3>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>Als Verteilung:</p>
+<div style="font-size: 80%;">
+<p>Objektrelativsätze: <span class="math inline">\(lz = Normal(471, \sigma)\)</span></p>
+<p>Subjektrelativsätze: <span class="math inline">\(lz = Normal(471-102, \sigma)\)</span></p>
+</div>
+</div><div class="column" style="width:60%;">
+
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="beispiel-verarbeiten-von-relativsätzen-3">Beispiel: Verarbeiten von Relativsätzen</h3>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>Als Verteilung:</p>
+<div style="font-size: 80%;">
+<p>Objektrelativsätze: <span class="math inline">\(lz = Normal(471, \sigma)\)</span></p>
+<p>Subjektrelativsätze: <span class="math inline">\(lz = Normal(471-102, \sigma)\)</span></p>
+</div>
+</div><div class="column" style="width:60%;">
+<p>Als lineare Funktion:</p>
+<div style="font-size: 80%;">
+<p><span class="math inline">\(lz = 471 + \epsilon\)</span></p>
+<p><span class="math inline">\(lz = 471 - 102 + \epsilon\)</span></p>
+<p>(Durchschnittslesezeit: ohne <span class="math inline">\(\epsilon\)</span>))</p>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="beispiel-verarbeiten-von-relativsätzen-4">Beispiel: Verarbeiten von Relativsätzen</h3>
 <div class="columns">
 <div class="column" style="width:40%;">
 <p>Als Verteilung:</p>
@@ -291,7 +402,7 @@ Eva Scheel
 </section>
 <section class="slide level2">
 
-<h3 id="beispiel-verarbeiten-von-relativsätzen-3">Beispiel: Verarbeiten von Relativsätzen</h3>
+<h3 id="beispiel-verarbeiten-von-relativsätzen-5">Beispiel: Verarbeiten von Relativsätzen</h3>
 <div class="columns">
 <div class="column" style="width:40%;">
 <p>Als Verteilung:</p>
@@ -317,10 +428,10 @@ Eva Scheel
 </section>
 <section class="slide level2">
 
-<h3 id="beispiel-verarbeiten-von-relativsätzen-4">Beispiel: Verarbeiten von Relativsätzen</h3>
+<h3 id="beispiel-verarbeiten-von-relativsätzen-6">Beispiel: Verarbeiten von Relativsätzen</h3>
 <h5 id="kodierung-in-r">Kodierung in R</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">contrasts</span>(<span class="fu">as.factor</span>(data_gibson<span class="sc">$</span>condition))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="fu">contrasts</span>(<span class="fu">as.factor</span>(data_gibson<span class="sc">$</span>condition))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        subjgap
 objgap        0
@@ -330,8 +441,8 @@ subjgap       1</code></pre>
 <p><span style="color: #564376; font-size: 70%; "><strong>Faktoren</strong> in R: kategorische Datenpunkte mit einem limitierten Set an möglichen Werten (<em>Levels</em>).</span></p>
 <h5 id="modell-in-r">Modell in R</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>m1.lz <span class="ot">&lt;-</span> <span class="fu">lm</span>(rawRT <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> condition, <span class="at">data =</span> data_gibson)</span>
-<span id="cb6-2"><a></a>m1.lz </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a>m1.lz <span class="ot">&lt;-</span> <span class="fu">lm</span>(rawRT <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> condition, <span class="at">data =</span> data_gibson)</span>
+<span id="cb5-2"><a></a>m1.lz </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -343,13 +454,29 @@ Coefficients:
 </div>
 </div>
 <p><span style="font-size: 85%; ">Was bedeutet der <span class="math inline">\(y\)</span>-Achsenabschnitt (<em>Intercept</em>), was die Steigung (<em>conditionsubjgap</em>)?</span></p>
+<aside class="notes">
+<ul>
+<li><span class="math inline">\(y\)</span>-Achsenabschnitt: Mittelwert wenn subjgap = 0, also Mittelwert des objgaps</li>
+<li>Steigung (<em>conditionsubjgap</em>): wie sich die LZ ändert wenn conditionsubj=1 ist</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2">
 
-<h3 id="beispiel-verarbeiten-von-relativsätzen-5">Beispiel: Verarbeiten von Relativsätzen</h3>
+<h3 id="beispiel-verarbeiten-von-relativsätzen-7">Beispiel: Verarbeiten von Relativsätzen</h3>
 <h5 id="kodierung-in-r-1">Kodierung in R</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a><span class="fu">contrasts</span>(<span class="fu">as.factor</span>(data_gibson<span class="sc">$</span>condition))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="fu">contrasts</span>(<span class="fu">as.factor</span>(data_gibson<span class="sc">$</span>condition))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        subjgap
 objgap        0
@@ -359,8 +486,8 @@ subjgap       1</code></pre>
 <p><span style="color: #564376; font-size: 70%; "><strong>Faktoren</strong> in R: kategorische Datenpunkte mit einem limitierten Set an möglichen Werten (<em>Levels</em>).</span></p>
 <h5 id="modell-in-r-1">Modell in R</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a>m1.lz <span class="ot">&lt;-</span> <span class="fu">lm</span>(rawRT <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> condition, <span class="at">data =</span> data_gibson)</span>
-<span id="cb10-2"><a></a>m1.lz </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>m1.lz <span class="ot">&lt;-</span> <span class="fu">lm</span>(rawRT <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> condition, <span class="at">data =</span> data_gibson)</span>
+<span id="cb9-2"><a></a>m1.lz </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -372,15 +499,31 @@ Coefficients:
 </div>
 </div>
 <p><span style="font-size: 85%; ">Was bedeutet der <span class="math inline">\(y\)</span>-Achsenabschnitt (<em>Intercept</em>), was die Steigung (<em>conditionsubjgap</em>)?</span></p>
-<p><span style="font-size: 80%; "><span class="highlight">Achtung</span>, in dieser Form ist das Modell noch nicht adäquat. Wieso lernen wir in zwei Wochen (09.12.2026)</span></p>
+<p><span style="font-size: 80%; "><span class="highlight">Achtung</span>, in dieser Form ist das Modell noch nicht ideal. Wieso lernen wir noch.</span></p>
+<aside class="notes">
+<ul>
+<li><span class="math inline">\(y\)</span>-Achsenabschnitt: Mittelwert wenn objgap = 0, also Mittelwert des subjgap</li>
+<li>Steigung (<em>conditionsubjgap</em>): wie sich die LZ ändert wenn conditionobj=1 ist</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2">
 
-<h3 id="beispiel-verarbeiten-von-relativsätzen-6">Beispiel: Verarbeiten von Relativsätzen</h3>
+<h3 id="beispiel-verarbeiten-von-relativsätzen-8">Beispiel: Verarbeiten von Relativsätzen</h3>
 <p>Wir können die Kodierung selber festlegen</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a>data_gibson<span class="sc">$</span>condition <span class="ot">&lt;-</span> <span class="fu">factor</span>(data_gibson<span class="sc">$</span>condition, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">'subjgap'</span>, <span class="st">'objgap'</span>))</span>
-<span id="cb12-2"><a></a><span class="fu">contrasts</span>(data_gibson<span class="sc">$</span>condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>data_gibson<span class="sc">$</span>condition <span class="ot">&lt;-</span> <span class="fu">factor</span>(data_gibson<span class="sc">$</span>condition, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">'subjgap'</span>, <span class="st">'objgap'</span>))</span>
+<span id="cb11-2"><a></a><span class="fu">contrasts</span>(data_gibson<span class="sc">$</span>condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        objgap
 subjgap      0
@@ -388,8 +531,8 @@ objgap       1</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a>m2.lz <span class="ot">&lt;-</span> <span class="fu">lm</span>(rawRT <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> condition, <span class="at">data =</span> data_gibson)</span>
-<span id="cb14-2"><a></a>m2.lz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>m2.lz <span class="ot">&lt;-</span> <span class="fu">lm</span>(rawRT <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> condition, <span class="at">data =</span> data_gibson)</span>
+<span id="cb13-2"><a></a>m2.lz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -430,8 +573,8 @@ Coefficients:
 <li>die Werte werden mit dem Mittelwert verglichen</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a><span class="fu">contrasts</span>(data_gibson<span class="sc">$</span>condition) <span class="ot">&lt;-</span> <span class="fu">contr.sum</span>(<span class="dv">2</span>) <span class="co"># Funktion für sum coding</span></span>
-<span id="cb16-2"><a></a><span class="fu">contrasts</span>(data_gibson<span class="sc">$</span>condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a><span class="fu">contrasts</span>(data_gibson<span class="sc">$</span>condition) <span class="ot">&lt;-</span> <span class="fu">contr.sum</span>(<span class="dv">2</span>) <span class="co"># Funktion für sum coding</span></span>
+<span id="cb15-2"><a></a><span class="fu">contrasts</span>(data_gibson<span class="sc">$</span>condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        [,1]
 subjgap    1
@@ -439,8 +582,8 @@ objgap    -1</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a>m3.lz <span class="ot">&lt;-</span> <span class="fu">lm</span>(rawRT <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> condition, <span class="at">data =</span> data_gibson)</span>
-<span id="cb18-2"><a></a>m3.lz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a>m3.lz <span class="ot">&lt;-</span> <span class="fu">lm</span>(rawRT <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> condition, <span class="at">data =</span> data_gibson)</span>
+<span id="cb17-2"><a></a>m3.lz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -457,17 +600,18 @@ Coefficients:
 <h3 id="sum-coding-1"><em>Sum coding</em></h3>
 <p><span style="font-size: 80%;">Der <em>Intercept</em> ist jetzt der Mitellwert der Mittelwerte</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>data_gibson <span class="sc">|&gt;</span></span>
-<span id="cb20-2"><a></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(rawRT), <span class="at">.by=</span><span class="st">'condition'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error in `summarise()`:
-! could not find function "summarise"</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a>data_gibson <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(rawRT), <span class="at">.by=</span><span class="st">'condition'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  condition     mean
+1    objgap 471.3601
+2   subjgap 369.0744</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>data_gibson <span class="sc">|&gt;</span></span>
-<span id="cb22-2"><a></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(rawRT))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error in `summarise()`:
-! could not find function "summarise"</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a>data_gibson <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(rawRT))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      mean
+1 420.2173</code></pre>
 </div>
 </div>
 <div class="absolute" style="font-size: 85%;bottom: 100px; ">
@@ -479,7 +623,7 @@ Coefficients:
 <section id="kategoriale-prädiktorvariablen-5" class="slide level2">
 <h2>Kategoriale Prädiktorvariablen</h2>
 <h3 id="kategoriale-prädiktorvariablen-mit-mehr-als-zwei-levels">Kategoriale Prädiktorvariablen mit mehr als zwei Levels</h3>
-<p>Datensatz von <span class="citation" data-cites="winterbodo">Winter (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span>: Wie werden Adjektive unterschiedlicher Sinne (z.B. Geruch) bewertet (<em>emotional valence rating</em>)?</p>
+<p>Datensatz von <span class="citation" data-cites="warriner2013">Warriner (<a href="#/references" role="doc-biblioref" onclick="">2013</a>)</span>: Wie werden Adjektive unterschiedlicher Sinne (z.B. Geruch) bewertet (<em>emotional valence rating</em>)?</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>       Word      Val    AbsVal       Sent   AbsSent DominantModality
@@ -499,8 +643,8 @@ Coefficients:
 
 <h3 id="kategoriale-prädiktorvariablen-mit-mehr-als-zwei-levels-1">Kategoriale Prädiktorvariablen mit mehr als zwei Levels</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a>data_winter<span class="sc">$</span>DominantModality <span class="ot">&lt;-</span> <span class="fu">factor</span>(data_winter<span class="sc">$</span>DominantModality)</span>
-<span id="cb26-2"><a></a><span class="fu">contrasts</span>(data_winter<span class="sc">$</span>DominantModality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a></a>data_winter<span class="sc">$</span>DominantModality <span class="ot">&lt;-</span> <span class="fu">factor</span>(data_winter<span class="sc">$</span>DominantModality)</span>
+<span id="cb25-2"><a></a><span class="fu">contrasts</span>(data_winter<span class="sc">$</span>DominantModality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      Smell Sound Taste Touch
 Sight     0     0     0     0
@@ -511,11 +655,17 @@ Touch     0     0     0     1</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a>m4.val <span class="ot">&lt;-</span> <span class="fu">lm</span>(Val <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> DominantModality, <span class="at">data =</span> data_winter)</span>
-<span id="cb28-2"><a></a><span class="fu">tidy</span>(m4.val) <span class="sc">|&gt;</span> <span class="fu">select</span>(term, estimate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error in `select()`:
-! could not find function "select"</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a></a>m4.val <span class="ot">&lt;-</span> <span class="fu">lm</span>(Val <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> DominantModality, <span class="at">data =</span> data_winter)</span>
+<span id="cb27-2"><a></a><span class="fu">tidy</span>(m4.val) <span class="sc">|&gt;</span> <span class="fu">select</span>(term, estimate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 2
+  term                  estimate
+  &lt;chr&gt;                    &lt;dbl&gt;
+1 (Intercept)             5.58  
+2 DominantModalitySmell  -0.109 
+3 DominantModalitySound  -0.174 
+4 DominantModalityTaste   0.228 
+5 DominantModalityTouch  -0.0452</code></pre>
 </div>
 </div>
 <ul>
@@ -523,13 +673,19 @@ Touch     0     0     0     1</code></pre>
 <li>vier unterschiedliche Steigungen (<em>Smell</em>, <em>Sound</em>, <em>Taste</em>, <em>Touch</em>), die jeweils den Unterschied zum <em>Intercept</em> zeigen</li>
 </ul>
 </section>
-<section class="slide level2 smaller scrollable" id="references">
+<section class="slide level2">
 
 <h3 id="kategoriale-prädiktorvariablen-mit-mehr-als-zwei-levels-2">Kategoriale Prädiktorvariablen mit mehr als zwei Levels</h3>
 <div class="cell">
-<div class="cell-output cell-output-error">
-<pre><code>Error in `select()`:
-! could not find function "select"</code></pre>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 2
+  term                  estimate
+  &lt;chr&gt;                    &lt;dbl&gt;
+1 (Intercept)             5.58  
+2 DominantModalitySmell  -0.109 
+3 DominantModalitySound  -0.174 
+4 DominantModalityTaste   0.228 
+5 DominantModalityTouch  -0.0452</code></pre>
 </div>
 </div>
 <div style="font-size: 85%;">
@@ -543,14 +699,349 @@ Touch     0     0     0     1</code></pre>
 <p>Die allgemeine Formel:</p>
 <p><span class="math inline">\(val = \beta_{0} + (\beta_{1}\times \text{condition}_{1}) + ... (\beta_{n}\times \text{condition}_{n}) + \epsilon\)</span></p>
 </div>
+</section>
+<section class="slide level2">
+
+<h3 id="kategoriale-und-numerische-prädiktorvariablen">Kategoriale und numerische Prädiktorvariablen</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a></a>data_winter <span class="ot">&lt;-</span> data_winter <span class="sc">|&gt;</span></span>
+<span id="cb30-2"><a></a>    <span class="fu">mutate</span>(<span class="at">word_length =</span> <span class="fu">nchar</span>(Word))</span>
+<span id="cb30-3"><a></a>m5.val <span class="ot">&lt;-</span> <span class="fu">lm</span>(Val <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> DominantModality <span class="sc">+</span> word_length, <span class="at">data =</span> data_winter)</span>
+<span id="cb30-4"><a></a></span>
+<span id="cb30-5"><a></a></span>
+<span id="cb30-6"><a></a><span class="fu">tidy</span>(m5.val) <span class="sc">|&gt;</span> <span class="fu">select</span>(term, estimate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 2
+  term                  estimate
+  &lt;chr&gt;                    &lt;dbl&gt;
+1 (Intercept)             5.48  
+2 DominantModalitySmell  -0.114 
+3 DominantModalitySound  -0.198 
+4 DominantModalityTaste   0.227 
+5 DominantModalityTouch  -0.0404
+6 word_length             0.0156</code></pre>
+</div>
+</div>
+<div style="font-size:80%; ">
+<p><span class="math inline">\(val = 5.51 + (-0.182 \times \text{Smell}) + (-0.140 \times \text{Sound})\)</span> <span class="math inline">\(+ (0.162 \times \text{Taste}) + (-0.0433 \times \text{Touch}) + (0.0156 \times Wortlänge)\)</span></p>
+</div>
+<p>Was bedeuten die Koeffizienten, besonders der <code>Intercept</code>, jetzt?</p>
+<aside class="notes">
+<ul>
+<li>b0 (5.51): wenn Wortlänge - und Modality = Sight ist</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="interaktionen" class="slide level2">
+<h2>Interaktionen</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<p>Was ist eine <span class="important">Interaktion</span>?</p>
+<div style="font-size:80%; ">
+<ul>
+<li>wenn der Einfluss eines Prädiktors auf die Antwortvariable von einem anderen Prädiktor abhängt</li>
+<li>Beispiel Pflanzenwachstum <span class="citation" data-cites="mcelreath2018statistical">(<a href="#/references" role="doc-biblioref" onclick="">McElreath 2018</a>)</span>:
+<ul>
+<li>Wie stark hängt Pflanzenwachstum (=Antwortvariable) von Wasseraufnahme (Prädiktor 1) und Sonnenexposition (Prädiktor 2) ab?</li>
+<li>nur wenn sowohl Prädiktor 1 und Prädiktor 2 vorkommen, beeinflussen sie den Pflanzenwachstum</li>
+<li>zwischen Prädiktor 1 und Prädiktor 2 herrscht also eine Interaktion vor</li>
+</ul></li>
+</ul>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/Riesen_mammutbaum.jpg" height="500"></p>
+<figcaption>Von <a href="https://de.wikipedia.org/wiki/Pflanzenwachstum#/media/Datei:General_Grant_Tree_in_Kings_Canyon_National_Park.jpg">Wikipedia</a>, abgerufen 27.11.2026</figcaption>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="interaktionen-1" class="slide level2">
+<h2>Interaktionen</h2>
+<p>Was ist eine <span class="important">Interaktion</span>?</p>
+<div style="font-size:80%; ">
+<p>Ein linguistisches Beispiel:</p>
+<ul>
+<li>Frage: Verstehen drei- und fünfjährige Kinder Passivsätze?</li>
+<li>Antwortvariable: <em>Accuracy</em></li>
+<li>Prädiktorvariablen: <em>Struktur</em> (Aktiv und Passiv) und <em>Alter</em> (Drei- und Fünfjährige)</li>
+</ul>
+<p>Wieso könnte es hier angebracht sein, eine Interaktion zwischen <em>Struktur</em> und <em>Alter</em> einzufügen?</p>
+</div>
+</section>
+<section id="interaktionen-2" class="slide level2">
+<h2>Interaktionen</h2>
+<p><strong>zwei Prädiktorvariablen</strong></p>
+<p><span class="math inline">\(y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + e\)</span></p>
+<p><strong>zwei Prädiktorvariablen + Interaktion</strong></p>
+<p><span class="math inline">\(y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + b_{3}(x_{1} \times x_{2}) +  e\)</span></p>
+</section>
+<section class="slide level2">
+
+<h3 id="interaktionen-einfluss-auf-die-ikonizität-von-wörtern">Interaktionen: Einfluss auf die Ikonizität von Wörtern</h3>
+<p>Datensatz von <span class="citation" data-cites="winter2017">Winter (<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>: Sagen <em>Sensory Experience Rating</em> und Wordkategorie (Nomen vs.&nbsp;Verben) die Ikonizität von Wörtern vorher?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a></a>data_icon <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'datasets/winter_2017_iconicity.csv'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a></a>    <span class="fu">filter</span>(POS <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'Verb'</span>, <span class="st">'Noun'</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(SER)) </span>
+<span id="cb32-4"><a></a></span>
+<span id="cb32-5"><a></a><span class="fu">head</span>(data_icon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     Word  POS  SER CorteseImag Conc      Syst Freq  Iconicity
+1 account Noun 2.30          NA 3.08        NA 2280 -0.4285714
+2    ache Noun 4.82         3.8 3.43 -4.44e-05  127  1.1538462
+3    acid Noun 4.60          NA 4.25        NA  508  0.7500000
+4     add Verb 2.20         3.3 3.00 -1.57e-05 1686 -0.1538462
+5 address Noun 2.55          NA 3.89        NA 2666 -0.5833333
+6  adhere Verb 2.50          NA 2.62        NA   29 -0.4000000</code></pre>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="interaktionen-einfluss-auf-die-ikonizität-von-wörtern-1">Interaktionen: Einfluss auf die Ikonizität von Wörtern</h3>
+
+<img data-src="Sitzung_7_files/figure-revealjs/unnamed-chunk-20-1.png" width="960" class="r-stretch"><p><em>Sensory Experience Rating</em> hat einen unterschiedlichen Einfluss auf Ikonizität abhängig von der Wortkategorie, was auf eine Interaktion hinweist</p>
+</section>
+<section class="slide level2">
+
+<h3 id="interaktionen-einfluss-auf-die-ikonizität-von-wörtern-2">Interaktionen: Einfluss auf die Ikonizität von Wörtern</h3>
+<div class="columns">
+<div class="column">
+<p><strong>Ohne Interaktion</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a></a>m6.icon <span class="ot">&lt;-</span> <span class="fu">lm</span>(Iconicity <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> POS <span class="sc">+</span> SER, <span class="at">data =</span> data_icon)</span>
+<span id="cb34-2"><a></a><span class="fu">tidy</span>(m6.icon) <span class="sc">|&gt;</span> <span class="fu">select</span>(term, estimate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  term        estimate
+  &lt;chr&gt;          &lt;dbl&gt;
+1 (Intercept)   -0.119
+2 POSVerb        0.602
+3 SER            0.233</code></pre>
+</div>
+</div>
+</div><div class="column">
+<p><strong>Mit Interaktion</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a></a>m7.icon <span class="ot">&lt;-</span> <span class="fu">lm</span>(Iconicity <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> POS <span class="sc">*</span> SER, <span class="at">data =</span> data_icon)</span>
+<span id="cb36-2"><a></a><span class="fu">tidy</span>(m7.icon) <span class="sc">|&gt;</span> <span class="fu">select</span>(term, estimate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  term        estimate
+  &lt;chr&gt;          &lt;dbl&gt;
+1 (Intercept)    0.274
+2 POSVerb       -0.955
+3 SER            0.118
+4 POSVerb:SER    0.508</code></pre>
+</div>
+</div>
+</div></div>
+<p>Welchen Ikonizitätswert prognostizieren diese beiden Modelle für ein Verb mit einem <em>SER</em>-Wert von 2.55?</p>
+<div style="font-size:80%; ">
+<p>Zur Erinnerung:</p>
+<ul>
+<li>zwei Prädiktorvariablen: <span class="math inline">\(y = b_{0} + b_{1}x_{1} + b_{2}x_{2}\)</span></li>
+<li>plus Interaktion: <span class="math inline">\(y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + b_{3}(x_{1} \times x_{2})\)</span></li>
+</ul>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="interaktionen-einfluss-auf-die-ikonizität-von-wörtern-3">Interaktionen: Einfluss auf die Ikonizität von Wörtern</h3>
+<p>Für Modell 1 rechnen wir:</p>
+<div style="font-size:85%; ">
+<p><span class="math inline">\(y = -0.119 + 0.602 \times \text{POSVerb} + 0.233 \times SER\)</span></p>
+<p><span class="math inline">\(= -0.119 + 0.602 + 0.233 \times 2.55 = 1.077\)</span></p>
+</div>
+<p>Für Modell 2 rechnen wir:</p>
+<div style="font-size:85%; ">
+<p><span class="math inline">\(y = 0.274 + -0.955 \times \text{POSVerb} + 0.118 \times SER +0.508 (\text{POSVerb} \times SER)\)</span></p>
+<p><span class="math inline">\(= 0.274 + (-0.955) + 0.118 \times 2.55 + 0.508 \times 1 \times 2.55 = 0.92\)</span></p>
+</div>
+<p><span class="absolute" style="bottom: 100px; ">Was bedeuten <span class="math inline">\(b_{0}\)</span>,<span class="math inline">\(b_{1}\)</span> und <span class="math inline">\(b_{2}\)</span> im Modell mit der Interaktion und wie unterscheiden sie sich von dem Modell ohne Interaktion? Was bedeutet der Koeffizient <span class="math inline">\(b_{3}\)</span>?</span></p>
+<aside class="notes">
+<ul>
+<li>SER b1-slope: slope of sensory experience only for nouns</li>
+<li>POSVerb effect is the noun-verb difference only for words with 0 sensory experience.
+<ul>
+<li>bedeutet aber nicht dass Nomen mehr “iconic” sind</li>
+<li>ist abhängig davon wo in der SER-Skala man befindet sich, hier bei 0</li>
+</ul></li>
+<li>“slope” adjustment term, positiv bedeutet dass er steiler ist für Verben</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="interaktionen-3" class="slide level2">
+<h2>Interaktionen</h2>
+<h3 id="interaktion-zwischen-numerischen-prädiktoren">Interaktion zwischen numerischen Prädiktoren</h3>
+<p>Noch einmal Reaktionszeit aus dem <em>English Lexicon Project</em> <span class="citation" data-cites="balota2007english">(<a href="#/references" role="doc-biblioref" onclick="">Balota et al. 2007</a>)</span></p>
+
+<img data-src="Sitzung_7_files/figure-revealjs/unnamed-chunk-23-1.png" width="960" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="interaktion-zwischen-numerischen-prädiktoren-1">Interaktion zwischen numerischen Prädiktoren</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a></a>m8.rt.nointer <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(RT,<span class="dv">10</span>) <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> length <span class="sc">+</span> Log10Freq,<span class="at">data=</span>word_rts)</span>
+<span id="cb38-2"><a></a>m8.rt <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(RT,<span class="dv">10</span>) <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> length<span class="sc">*</span>Log10Freq,<span class="at">data=</span>word_rts)</span>
+<span id="cb38-3"><a></a><span class="fu">tidy</span>(m8.rt) <span class="sc">|&gt;</span> <span class="fu">select</span>(term, estimate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  term             estimate
+  &lt;chr&gt;               &lt;dbl&gt;
+1 (Intercept)       2.85   
+2 length            0.0122 
+3 Log10Freq        -0.0271 
+4 length:Log10Freq -0.00159</code></pre>
+</div>
+</div>
+<p><span class="math inline">\(lz = 2,85 + 0,0122 \times \text{Wortlänge} + -0,0271 \times \text{Log10Freq} +\)</span></p>
+<p><span class="math inline">\(-0,00159 (\text{Wortlänge} \times \text{Log10Freq})\)</span></p>
+<p><span class="absolute" style="bottom: 50px; ">Wie interpretiert man die Koeffizienten dieses Modells?</span></p>
+<aside class="notes">
+<ul>
+<li>Intercept: Länge = 0, Logfrequenz = 0</li>
+<li>b1: lz wenn Freq = 0</li>
+<li>b2: lz wenn Länge = 0</li>
+<li>b3: wenn beide zunehmen: Lz = länger</li>
+<li>Effekt von LogFreq verkleinert sich wenn Wortlänge lang ist</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<h3 id="interaktion-zwischen-numerischen-prädiktoren-2">Interaktion zwischen numerischen Prädiktoren</h3>
+
+<img data-src="images/interaction_winter.png" class="r-stretch quarto-figure-center"><p class="caption"><span class="citation" data-cites="winterbodo">(<a href="#/references" role="doc-biblioref" onclick="">Winter 2020</a>, S. 150)</span></p></section>
+<section id="modulprüfung" class="slide level2">
+<h2>Modulprüfung</h2>
+<p>Dieser Kurs wird in zwei Bachelor-Modulen angeboten: <em>AM1</em> und <em>SM1</em> Umfang der Arbeit hängt vom Modul ab.</p>
+<ul>
+<li>AM1: “Schriftliche Prüfung: Kurze Hausarbeit zu einem Thema des Seminars (3000 Wörter).”</li>
+<li>SM1: “Schriftliche Prüfung: Hausarbeit (5000 Wörter), die im Anschluss an eines der beiden Seminare geschrieben werden kann.”</li>
+</ul>
+</section>
+<section id="modulprüfung-1" class="slide level2">
+<h2>Modulprüfung</h2>
+<h3 id="themenwahl">Themenwahl</h3>
+<p>relativ frei, solange das Thema was mit Quantitativer Linguistik und/oder statistichen Methoden zu tun hat.</p>
+<p>Hier einige konkrete Ideen:</p>
+<ul>
+<li>praktische Arbeit</li>
+<li>Lektürenarbeit</li>
+</ul>
+</section>
+<section class="slide level2">
+
+<h3 id="themenwahl-1">Themenwahl</h3>
+<h4 id="praktische-arbeit">“praktische” Arbeit</h4>
+<p><strong>Möglichkeit 1</strong>: ähnlich wie in der Projektarbeit, eine Analyse eines Artikels eurer Wahl “reproduzieren” oder eine andere Analyse anwenden</p>
+<p><strong>Möglichkeit 2</strong> (eher für SM1): eine Fragestellung erarbeiten und Daten, um die Fragestellung zu beantworten, selber zusammenstellen; deskriptive Beschreibung der Daten, statistisches Modell: freiwillig</p>
+<p><span class="absolute" style="bottom: 50px; "><strong>Abgabeformat</strong>: R-Skript und kurzer Report (muss nicht 3000 bzw. 5000 Wörter lange sein)</span></p>
+</section>
+<section class="slide level2">
+
+<h3 id="themenwahl-2">Themenwahl</h3>
+<h4 id="lektürenarbeit">Lektürenarbeit</h4>
+<ul>
+<li>quantitatives Thema in der Linguistik behandeln</li>
+<li>unterschiedliche Artikel und deren Resultate &amp; statistische Modelle vergleichen</li>
+<li>klare Fragestellung ist wichtig</li>
+</ul>
+<p><span class="absolute" style="bottom: 50px; "><strong>Abgabeformat</strong>: komplette Hausarbeit (3000/5000 Wörter lang)</span></p>
+</section>
+<section class="slide level2">
+
+<h3 id="themenwahl-3">Themenwahl</h3>
+<h4 id="praktische-arbeit-1">“praktische” Arbeit</h4>
+<p>Teilnahme am <a href="https://sites.google.com/view/worela2/hackathon"><em>Hackathon</em></a> der im Rahmen von der Konferenz <em>WoReLa 2</em> hier in Köln organisiert wird.</p>
+<div style="font-size: 80%;">
+<ul>
+<li>Reproduzieren von ausgelesenen Studien zum Thema <em>Language Learning</em></li>
+<li>Wann? 7.7.2027</li>
+<li>Teilnehmer*innen: Linguistikstudierende und Wissenschaftler*innen in allen Etappen ihrer Laufbahn mit ein wenig Erfahrung in R, Python oder einer anderen Programmiersprache und Interesse in Forschung zu <em>Language Learning</em></li>
+<li>im Team (entweder werdet ihr zugeordnet oder ihr könnt euch als Team anmelden)</li>
+<li>Report, der daraus entsteht, wird als Modulprüfung für beide Module anerkannt</li>
+</ul>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="themenwahl-4">Themenwahl</h3>
+<ul>
+<li>richtet euch frühzeitig mit Ideen an mich (am besten noch während des Semesters oder kurz nach Semesterende)</li>
+<li>Abgabefrist für dieses Semester: 15. März</li>
+</ul>
+</section>
+<section id="lernziele" class="slide level2">
+<h2>Lernziele</h2>
+<ul>
+<li>wissen, wie man kategoriale Variablen als Prädiktoren in ein lineares Regressionsmodell einfügt</li>
+<li>wissen, wie man die Koeffizienten von kategorialen Prädiktoren interpretiert</li>
+<li>zwei Möglichkeiten von <em>Contrast Coding</em> kennen: <em>Treatment coding</em> und <em>Sum coding</em></li>
+<li>wissen, was Interaktionen sind, wie man sie modelliert und deren Koeffizienten interpretiert</li>
+</ul>
+</section>
+<section id="nächstes-mal" class="slide level2">
+<h2>Nächstes Mal</h2>
+<ul>
+<li>Arbeitsblatt 6</li>
+<li></li>
+</ul>
+</section>
+<section id="references" class="slide level2 smaller scrollable">
+<h2>References</h2>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-balota2007english" class="csl-entry" role="listitem">
+Balota, David A, Melvin J Yap, Keith A Hutchison, et al. 2007. <span>“The <span>E</span>nglish <span>L</span>exicon <span>P</span>roject.”</span> <em>Behavior Research Methods</em> 39 (3): 445–59.
+</div>
 <div id="ref-gibson2005reading" class="csl-entry" role="listitem">
 Gibson, Edward, Timothy Desmet, Daniel Grodner, Duane Watson, and Kara Ko. 2005. <span>“Reading Relative Clauses in English.”</span> <em>Cognitive Linguistics</em> 16 (2): 313.
 </div>
+<div id="ref-mcelreath2018statistical" class="csl-entry" role="listitem">
+McElreath, Richard. 2018. <em><span class="nocase">Statistical rethinking: A Bayesian course with examples in R and Stan</span></em>. CRC Press.
+</div>
+<div id="ref-warriner2013" class="csl-entry" role="listitem">
+Warriner, Kuperman, A. B. 2013. <span>“Norms of Valence, Arousal, and Dominance for 13,915 English Lemmas.”</span> <em>Behavior Research Methods</em> 45: 1191–207.
+</div>
 <div id="ref-winterbodo" class="csl-entry" role="listitem">
 Winter, Bodo. 2020. <em>Statistics for Linguists: An Introduction Using r</em>. New York; London: Routledge.
+</div>
+<div id="ref-winter2017" class="csl-entry" role="listitem">
+Winter, Perlman, B. n.d. <span>“<span class="nocase">Which words are most iconic? Iconicity in English sensory words.</span>”</span> <em>Interaction Studies</em> 18 (3): 433--454.
 </div>
 </div>
 </section>
