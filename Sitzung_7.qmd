@@ -659,7 +659,7 @@ $y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + b_{3}(x_{1} \times x_{2}) +  e$
 
 ### Interaktionen: Einfluss auf die Ikonizität von Wörtern
 
-Datensatz von @winter2017: Sagen *Sensory Experience Rating* und Wordkategorie (Nomen vs. Verben) die Ikonizität von Wörtern vorher?
+Datensatz von @winter2017: Sagen *Sensory Experience Rating* und Wortkategorie (Nomen vs. Verben) die Ikonizität von Wörtern vorher?
 
 ```{r}
 #| echo: true

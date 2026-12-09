@@ -20,17 +20,24 @@ bibliography: ../references.bib
 
 # Datensatz
 
-In diesem Arbeitsblatt verwenden wir den Datensatz von der Studie von @winter2017, in der englischesprachige Personen die Ikonizität von Wörtern bewertet haben. 
+In diesem Arbeitsblatt verwenden wir den Datensatz von der Studie von @winter2017, in der englischesprachige Personen die Ikonizität von Wörtern bewertet haben. Im Datensatz sind verschiedene Variablen enthalten, u.a. *Sensory Experience Rating (SER)* und Wortkategorie (*POS*), die wir auch schon in der Sitzung gesehen haben, aber auch Worthäufigkeit (*Freq*), *Systematicity (Syst)* und *imageability (CorteseImag*). Falls ihr mehr über diese Variablen erfahren wollt, lest das Paper von @winter2017. In diesem Aufgabenblatt beschäftigen wir uns aber nur mit den schon bekannten Variablen. 
 
 # Aufgaben
 
 ## Aufgabe 1
 
-Sum coding 
+In Sitzung 7 haben wir ein lineares Modell mit Ikonizitätwerten von Nomen und Verben angepasst. Im Datensatz von @winter2017 sind aber noch Wörter anderer Wortkategorien vorhanden. 
+
+1.1 Erstelle einen neuen Datensatz, der sowohl Verben und Nomen aber auch Adjektive enthält.    
+1.2. Passe ein Modell an, welches die Ikonizitätwerte als Funktion von den Prädiktovariablen *SER* und *POS* modelliert. Kodiere die *POS*-Variable mit *sum coding*. Verwende dafür die Funktion `contr.sum()` (siehe Folie 21 in Sitzung_7). Achtung, *POS* muss ein `Factor` sein, so dass man `contrasts` darauf anwenden kann.    
+1.3. Was zeigen die Koeffizienten über den Einfluss der Wortkategorie und *Sensory Experience Ratings* auf die Ikonizität?
 
 
 ## Aufgabe 2
 
+2.1 Passe ein neues Modell auf dem gleichen Datensatz mit Adjektiven, Nomen und Verben (*sum coded*) mit einer Interaktion zwischen *POS* und *SER* an.   
+2.2 Wie unterscheidet sich der $R^2$-Wert von dem des vorherigen Modells ohne Interaktion?   
+2.3 **Versuche** die Koeffizienten des neuen Modells zu interpretieren.  
 
 
 

@@ -1,0 +1,480 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Sitzung 8: Logistische Regression"
+date: "09. December 2026"
+author: "Eva Scheel"
+institute: eva.scheel-huber@uni-koeln.de
+date-format: "DD. MM. YYYY"
+format:
+  revealjs: 
+    slide-number: true
+    theme: slides_theme.scss
+    error: true
+editor: source
+bibliography: references.bib
+---
+
+```{r}
+#| echo: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+library(broom)
+
+```
+
+## Übersicht
+
+1. Rückblick & Arbeitsblatt 6
+2. Logistische Regression
+
+
+## Rückblick
+
+- kategoriale Prädiktorvariablen
+- Interaktionen
+
+## Rückblick
+
+### kategoriale Prädiktorvariablen
+
+Kodieren von kategorialen Prädiktorvariablen mit Zahlen: *contrast coding*
+
+- *Treatment coding*
+- *Sum coding*
+
+----------------------
+
+
+## Rückblick
+### kategoriale Prädiktorvariablen
+
+**Treatment coding**
+
+ein Referenzlevel (*Intercept*) mit dem die anderen "Levels" der Variabel verglichen werden
+
+```{r}
+#| echo: True
+
+data_gibson <- read.csv('datasets/grodnergibson05data.txt', sep=' ')
+contrasts(as.factor(data_gibson$condition))
+```
+
+```{r}
+#| echo: True
+
+m.gibson <- lm(rawRT ~ 1 + condition, data = data_gibson)
+tidy(m.gibson) |> select(term,estimate)
+
+```
+
+[falls die Prädiktorvariable mehr als zwei Levels hat, werden im Modell mehr Koeffizienten angepasst (siehe Folien 23-26 in Sitzung 7)]{style="font-size: 80%; "}
+
+
+
+## Rückblick
+
+### Interaktionen
+
+- wenn der Einfluss eines Prädiktors auf die Antwortvariable von einem anderen Prädiktor abhängt
+
+$y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + b_{3}(x_{1} \times x_{2}) +  e$
+
+&rarr; zusätzlicher Koeffizient, der den Einfluss der Interaktion zweier Variablen beschreibt
+
+
+## Aufgabenblatt 6
+
+
+
+## Generalisierte lineare Modelle
+
+::: incremental
+- bisher haben wir uns mit numerischen, kontinuierlichen Antwortvariablen, die von einer Normalverteilung erzeugt wurden, auseinandergesetzt. 
+  - $y \sim \beta_{0} + \beta{1} * x$ , wobei $y \sim Normal(\mu, \sigma)$
+- generalisierte lineare Modelle (*generalised linear models (GLM)*): Verallgemeinerung des linearen Regressionsmodells, die es erlaubt Variablen, die von einer anderen Verteilung erzeugt wurden, zu modellieren. 
+- in diesem Kurs beschäftigen wir uns mit *kategorialen*, *binären* Variablen im Kontext einer [Binomialverteilung]{.important} 
+- Wir modellieren die Variablen mit einer [logistischen Regression]{.important}
+:::
+
+
+
+
+## Generalisierte lineare Modelle
+
+kategoriale, binäre Variablen
+
+
+```{r}
+#| echo: false
+
+sample1 <- data.frame(result = rbinom(100, 1, 0.3)) |> mutate(result = factor(result))
+sample2 <- data.frame(result = rbinom(100, 1, 0.7))  |> mutate(result = factor(result))
+sample3 <- data.frame(result = rbinom(100, 1, 0.9))  |> mutate(result = factor(result))
+
+wrap_plots(
+  sample1 |> 
+    ggplot(aes(x=result)) + 
+    geom_bar() + 
+    ggtitle('p = 0.3') +
+     theme_bw(),
+    sample2 |> 
+    ggplot(aes(x=result)) + 
+    geom_bar() + 
+     ggtitle('p = 0.7') + 
+     theme_bw(),
+    sample3 |> 
+    ggplot(aes(x=result)) + 
+    geom_bar() + 
+    ggtitle('p = 0.9') 
+    + theme_bw()
+) 
+
+```
+
+Wir modellieren die als Wahrscheinlichkeit: Wie wahrscheinlich ist es, dass **1** eintritt?
+
+## Generalisierte lineare Modelle
+
+Wahrscheinlichkeiten sind auch numerisch: Wieso können wir nicht einfach lineare Regressionen verwenden?
+
+
+```{r}
+#| echo: false
+
+toy_data <- data.frame(x = 1:17, y=seq(0.1, 0.9, by=0.05))
+for (row in 1:nrow(toy_data)){
+  toy_data[row, 'x'] <- toy_data[row, 'x'] + rnorm(1, 0, 1)
+}
+
+toy_data |>
+  ggplot(aes(x = x, y=y)) +
+  geom_point(color = '#089e8fc9') + 
+  geom_smooth(method='lm', se = F, color='#0b544dc9') + 
+  labs(x='Wahrscheinlichkeit') + 
+  theme_bw()
+
+```
+
+
+
+------------------------------
+
+### Binomialverteilung
+
+- Die Binomialverteilung beschreibt die Anzahl Erfolge in einer Reihe von unabhängigen Versuchen, die jeweils genau zwei Ergebnisse haben.
+- $y \sim binomial(N, p)$, N beschreibt wie viele Trials pro Versuch, p = Wahrscheinlichkeit von einem Erfolg (y=1)
+
+------------------------------
+
+### Binomialverteilung
+
+- Die Binomialverteilung beschreibt die Anzahl Erfolge in einer Reihe von unabhängigen Versuchen, die jeweils genau zwei Ergebnisse haben.
+- $y \sim binomial(N, p)$, N beschreibt wie viele Trials pro Versuch, p = Wahrscheinlichkeit von einem Erfolg (y=1)
+
+[Beispiel: Straßenumfrage in Köln mit 20 Leuten pro Tag: hast du heute schon ein Kölsch getrunken? (Ja = 1, Nein = 0)]{style="font-size: 90%; color: #5a4769ea; "}
+
+```{r}
+#| echo: False
+rbind(data.frame('Tag' = 1:10, 'Anzahl Leute' = 20, 'Tageszeit' = 'Morgen', 'Anzahl Kölsch' = rbinom(10, 20, 0.1)),
+  data.frame('Tag' = 1:10, 'Anzahl Leute' = 20, 'Tageszeit' = 'Nachmittag', 'Anzahl Kölsch' = rbinom(10, 20, 0.3)),
+  data.frame('Tag' = 1:10, 'Anzahl Leute' = 20, 'Tageszeit' = 'Abend', 'Anzahl Kölsch' = rbinom(10, 20, 0.6))) |>
+    mutate(Tageszeit = factor(Tageszeit, levels = c('Morgen', 'Nachmittag','Abend' ))) |>
+    mutate(prob = Anzahl.Kölsch/Anzahl.Leute) |>
+    ggplot(aes(y=prob, x=Tag)) + 
+    geom_bar(stat = 'identity', fill = '#089e8fc9', alpha=0.6) + 
+    labs(y = 'Wahrscheinlichkeit', x= '') + 
+    theme_bw() + 
+    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank()) +
+    facet_wrap(~Tageszeit)
+```
+
+------------------------------
+
+### Binomialverteilung
+
+::: {style="font-size:80%; "}
+- häufig ist N=1
+- spezieller Fall der Binomialverteilung: [Bernoulliverteilung]{.important}, wo $y \sim binomial(N=1, p)$, oder $y \sim bernoulli(p)$
+:::
+[Beispiel: Treten Sprechfehler abhängig davon auf, wie hoch die Blutlkohol- konzentration ist? (aus @winterbodo, p.204)]{style="font-size: 90%; color: #5a4769ea; "}
+
+
+```{r}
+#| echo: False
+toy_data2 <- rbind(data.frame('Sprechfehler' = rbinom(50, 1, 0.85), 'BAK' = abs(rnorm(50, 18, 2))),
+  data.frame('Sprechfehler' = rbinom(50, 1, 0.15), 'BAK' = abs(rnorm(50, 0, 1)))) 
+  
+toy_data2  |>
+    ggplot(aes(x=BAK, y=Sprechfehler)) + 
+    geom_point(color = '#08423cc9') +
+    theme_bw()
+
+```
+
+
+[Kommentar: Binomialverteilung mit N>1 kann auch in eine Bernoulliverteilung umgewandelt werden.]{.absolute bottom=0 style="font-size: 60%;"}
+
+-----------------------
+
+### Binomialverteilung
+
+Beispiel: Treten Sprechfehler abhängig davon auf, wie hoch die Blutlkoholkonzentration ist? (aus @winterbodo, p.204)
+
+
+```{r}
+#| echo: False
+toy_data2 |>
+  mutate(BAK_less_than = ifelse(BAK<10, T, F)) |>
+  group_by(BAK_less_than) |>
+  summarise(prob = sum(Sprechfehler)/n()) |>
+  mutate(x_string = ifelse(BAK_less_than, 'BAK < 10', 'BAK > 10')) |>
+  ggplot(aes(x=x_string, y=prob)) + 
+  ggtitle('tiefe vs. niedrige Blutalkoholkonzentration') +
+  geom_bar(stat = 'identity', color = '#08423cc9', fill = '#18b3a3c9', alpha=0.8) +
+  labs(x = 'BAK weniger als 10', y='Wahrscheinlichkeit Sprechfehler') +
+  theme_bw()
+```
+
+
+------------------------------
+
+
+### Logistische Regression
+
+::: incremental
+- Wir wollen also *p* rausfinden. z.B. *p(Sprechfehler)*: $p(\text{Sprechfehler})=\beta_{0} + \beta_{1} \times BAK$
+- Aber wie erhalten wir *p* in $y \sim bernoulli(p)$?
+- *p* sollte zwischen 0 und 1 liegen
+- &rarr; [logistische Funktion]{.important} (Sigmoidfunktion)
+:::
+
+------------------------------
+
+
+### Logistische Regression
+
+#### [logistische Funktion]{.important} (Sigmoidfunktion)
+
+
+![aus @winterbodo, p.202 Figure 12.4](images/logistischlinear.png)
+
+
+
+------------------------------
+
+
+### *Log odds* oder Logit
+
+Wir berechnen dafür die [*Log odds*]{.important} (oder "Logits")
+
+- $\text{log odds} = log(\frac{p}{1-p})$
+  - $log$ enstpricht dem natürlichen Logarithmus mit Basis $e$.
+- $odds = \frac{p}{1-p}$ 
+- die *Odds* (Chance) beschreiben das Verhältnis zwischen der Wahrscheinlichkeit, dass ein Ereignis eintritt und der Wahrscheinlichkeit, dass ein Ereignis nicht eintritt. 
+
+------------------
+
+### *Log odds* oder Logit
+
+
+```{r}
+#| echo: false
+
+probs <- seq(0.1,0.9, by=0.1)
+odds <- c()
+log_odds <- c()
+for(p in probs){
+    odds <- c(odds, (p)/(1-p))
+    log_odds <- c(log_odds, log((p)/(1-p)))
+}
+
+data.frame('Wahrscheinlichkeit' = probs, 'Odds' = round(odds,2), 'Log odds' = round(log_odds,2)) |>
+  knitr::kable(col.names = c('Wahrscheinlichkeit', 'Odds', 'Log odds (Logits)')) |>
+  kableExtra::kable_styling(position = "left")  
+```
+
+
+::: {.notes}
+
+ log odds value of 0 cor-
+resultponds to a probability of 0.5, and that positive log odds corresultpond to p > 0.5 and
+negative log odds corresultpond to p < 0.5
+
+:::
+
+
+------------------
+
+### *Log odds* oder Logit
+
+Was erreicht man mit *Log odds*?
+
+&rarr; Wahrscheinlichkeiten werden auf einer kontinuierlichen Skala (-Unendlich bis +Unendlich) dargestellt
+
+- $logit(p_{i})=\beta_{0} + \beta_{1} \times x_{i}$
+- $logit$-Funktion nennt man auch Kopplungsfunktion (*link function*)
+- die geschätzten Werte, die wir aus der Modellanpassung kriegen, sind also auf der *Log-odds*-Skala
+- um die Wahrscheinlichkeiten zu erhalten, müssen wir die logistische Funktion auf die *Log-odds*-Werte anwenden.
+
+------------------
+
+### *Log odds* vs. Wahrscheinlichkeiten
+
+![Figure 12.5 in @winterbodo](images/logit_logistic.png)
+
+
+
+## Logistische Regression
+
+### Beispiel: Dativalternation
+
+
+Welche Aspekte bedingen die folgende Alternation? 
+
+- *double object construction* Who gave you that wonderful watch? 
+- *prepositional dative construction*: Who gave that wonderful watch to you?
+
+
+[@bresnan2007]{.absolute bottom=00}
+
+## Logistische Regression
+
+### Beispiel: Dativalternation
+
+Zum Beispiel: Beeinflusst die Belebtheit des Rezipienten, welche Struktur man benutzt? 
+
+```{r}
+#| echo: false
+library(languageR) 
+```
+
+::::{.columns}
+:::{.column}
+```{r}
+#| echo: true
+colnames(dative)
+```
+
+:::
+
+:::{.column}
+
+```{r}
+#| echo: true
+table(dative$RealizationOfRecipient, 
+  dative$AnimacyOfRec)
+```
+
+- *double object construction*: Rezipient = NP
+- *prepositional dative construction*: Rezipient = PP
+
+:::
+
+::::
+[@bresnan2007]{.absolute bottom=00}
+
+-----------------------
+
+### Beispiel: Dativalternation
+
+#### Modellanpassung
+
+- Um die logistische Regression anzupassen, benutzten wir die Funktion `glm()`. 
+- Für die Familie (der Verteilung) geben wir `binomial` an. 
+
+```{r}
+#| echo: true
+
+m1.dative <- glm(RealizationOfRecipient ~ AnimacyOfRec, data = dative, family = 'binomial')
+
+```
+
+
+-----------------------
+
+### Beispiel: Dativalternation
+
+#### Interpretation der Koeffizienten
+
+```{r}
+#| echo: true
+tidy(m1.dative) |>  select(term, estimate)
+```
+
+Wie können die Koeffizienten (*(Intercept)* und *AnimacyOfRecinanimate*) interpretiert werden?
+
+
+::: {style="font-size:80%; "}
+Hinweise: 
+
+- PP = 1, NP = 0 (siehe in R: `levels(dative$RealizationOfRecipient`)
+- Logits: 
+  - Logits = 0 enstprechen einer Wahrscheinlichkeit von 0.5
+  - Logits < 0 enstprechen einer Wahrscheinlichkeit von <0.5
+  - Logits > 0 enstprechen einer Wahrscheinlichkeit von >0.5
+:::
+
+::: {.notes}
+Wahrscheinlichkeit von PP ist weniger als 0.5
+wenn der Rezipient unbelebt ist steigt die Wahrscheinlichkeit auf über 0.5
+
+:::
+-----------------------
+
+### Beispiel: Dativalternation
+#### Umrechnung in Wahrscheinlichkeiten
+
+in R können wir `plogis()` benutzen, um logits in Wahrscheinlichkeiten umzurechen.
+
+```{r}
+#| echo: true
+intercept <- coef(m1.dative)['(Intercept)']
+slope <- coef(m1.dative)['AnimacyOfRecinanimate']
+```
+
+[Berechnung des y-Achsenabschnitts, d.h. Wahrscheinlichkeit von PP für belebte Rezipienten:]{style="font-size: 85%;"}
+```{r}
+#| echo: true
+plogis(intercept + slope *0)
+```
+
+[Berechnung des y-Achsenabschnitts, d.h. Wahrscheinlichkeit von PP für unbelebte Rezipienten:]{style="font-size: 85%;"}
+
+```{r}
+#| echo: true
+plogis(intercept + slope *1)
+```
+
+
+[Was ist die Wahrscheinlichkeit für NPs?]{style="font-size: 85%;"}
+
+---------------------------------
+
+
+## Lernziele
+
+- verstehen, wieso man Werte aus einer Binomialverteilung nicht mit einer linearen Regression modellieren kann.
+- verstehen, was eine Kopplungsfunktion ist und was die *logit Funktion* mit Wahrscheinlichkeiten macht
+- den Modelloutput (die Koeffizienten) verstehen und wissen, wie man Logits in Wahrscheinlichkeiten umrechnet
+
+## Nächstes Mal
+
+- Fragen bisher klären und Arbeiten an der Projektarbeit
+- auf nächstes Mal: Paper lesen, Datensatz runterladen und sich mit Variablen vertraut machen
+- Arbeitsblatt 7 (nächste Folie)
+
+
+## Arbeitsblätter 
+
+- Arbeitsblatt 7: freiwillig und eine Möglichkeit aufzuholen
+  - bei Nichtabgabe: keine "Minuspunkte", bei Abgabe: Anzahl verpasster Abgaben - 1
+
+Das heißt: 
+
+- bis jetzt: 6 Aufgabenblätter
+- Aufgabeblatt 7: freiwillig
+- Aufgabenblätter 8,9 & 10 nach den Weihnachtsferien: obligatorisch und gehören zu den **9** Arbeitsblätter von denen ihr 2 nicht abgeben müsst
+
+## References
+

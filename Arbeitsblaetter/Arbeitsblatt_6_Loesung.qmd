@@ -1,0 +1,128 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Arbeitsblatt 6: Lösung"
+author: "Eva Scheel"
+format:
+  pdf:
+    toc: false
+    number-sections: true
+    colorlinks: true
+bibliography: ../references.bib
+---
+```{r}
+#| echo: false
+#| warning: false
+library(tidyverse)
+library(broom)
+```
+
+# Aufgabe 1
+
+Daten einlesen:
+
+
+
+```{r}
+#| echo: true
+data_filtered <- read.csv('../datasets/winter_2017_iconicity.csv') |>
+  filter(POS %in% c('Verb', 'Adjective', 'Noun')) |>
+  mutate(POS = as.factor(POS)) |>
+  filter(!is.na(SER))
+```
+
+
+Contrast coding (sum coding)
+
+```{r}
+#| echo: true
+contrasts(data_filtered$POS) <- contr.sum(3)
+contrasts(data_filtered$POS)
+```
+
+
+
+
+Modell ohne Interaktion anpassen:
+```{r}
+#| echo: true
+m <- lm(Iconicity ~ SER + POS, data = data_filtered)
+tidy(m) |> select(term, estimate)
+```
+
+$iconicity = b_{0} + b_{1} \times SER + b_{2} \times POS1 + b_{3} \times POS2$
+
+- *(Intercept)*: Ikonizität gemittelt über Wortkategorien bei einem SER von 0
+- *SER*: Effekt von SER auf die Ikonizität (je höher SER, desto höher Ikonizität)
+- *POS1*: Effekt der POS1 auf Ikonizität, Adjektive = POS1, Adjektive sind also höher bewertet als der Durchschnitt
+- *POS2*: Effekt der POS2 auf Ikonizität, Nomen = POS2, Nomen sind also weniger hoch bewertet als der Durchschnitt
+- Was ist mit Verben? -1\*POS1 und -1\*POS2, etwa 0,233. Verben werden also als höchstes bewertet
+
+```{r}
+#| echo: true
+pred_adj_m1 <-  coef(m)['(Intercept)'] + (coef(m)['SER']* 3.27) + 
+  (coef(m)['POS1'] * 1)
+pred_noun_m1 <-  coef(m)['(Intercept)'] + (coef(m)['SER']* 3.27) + 
+  (coef(m)['POS2'] * 1)
+pred_verb_m1 <-  coef(m)['(Intercept)'] + (coef(m)['SER']* 3.27) + 
+  (coef(m)['POS1'] * -1) + (coef(m)['POS2'] * -1) 
+
+
+predict(m, data.frame('POS' = 'Noun', 'SER' = 3.27)) == pred_noun_m1
+predict(m, data.frame('POS' = 'Adjective', 'SER' = 3.27)) == pred_adj_m1
+predict(m, data.frame('POS' = 'Verb', 'SER' = 3.27)) == pred_verb_m1
+```
+
+# Aufgabe 2
+
+Modell mit Interaktion anpassen
+
+```{r}
+#| echo: true
+m2 <- lm(Iconicity ~ POS*SER, data = data_filtered)
+tidy(m2) |> select(term, estimate)
+```
+
+$iconicity = b_{0} + b_{1} \times SER + b_{2} \times POS1 + b_{3} \times POS2 + b_{4}(SER \times POS1) + b_{5}(SER \times POS2)$
+
+
+- *(Intercept)*: Ikonizität gemittelt über Wortkategorien bei einem SER von 0
+- *SER*: Effekt von SER auf die Ikonizität (je höher SER, desto höher Ikonizität)
+- *POS1*: Effekt der POS1 auf Ikonizität, Adjektive = POS1, Adjektive sind also erstmal auch höher bewertet als der Durchschnitt
+- *POS2*: Effekt der POS2 auf Ikonizität, Nomen = POS2, Nomen sind  also erstmal auch höher bewertet als der Durchschnitt
+- *POS1:SER*: Effekt der POS1 in Interaktion mit SER auf Ikonizität, Adjektive + höhere SER-Werte haben einen negativen Effekt auf Ikon.
+- *POS2:SER*:  Effekt der POS2 in Interaktion mit SER auf Ikonizität, Nomen + höhere SER-Werte haben einen negativen Effekt auf Ikon.
+- Was ist mit Verben? -1\*POS1 und -1\*POS2, erstmal negativer Einflus, wenn man aber Interaktion sich anschaut, ändert sich die Tendenz
+
+```{r}
+#| echo: true
+pred_adj_m2 <-  coef(m2)['(Intercept)'] + (coef(m2)['SER']* 3.27) + 
+  (coef(m2)['POS1'] * 1) + (coef(m2)['POS1:SER']*1*3.27)
+pred_noun_m2 <-  coef(m2)['(Intercept)'] + (coef(m2)['SER']* 3.27) + 
+  (coef(m2)['POS2'] * 1) + (coef(m2)['POS2:SER']*1*3.27)
+pred_verb_m2 <-  coef(m2)['(Intercept)'] + (coef(m2)['SER']* 3.27) + 
+  (coef(m2)['POS1'] * -1) + (coef(m2)['POS2'] * -1) +
+  (coef(m2)['POS1:SER']*-1*3.27) + (coef(m2)['POS2:SER']*-1*3.27)
+
+
+predict(m2, data.frame('POS' = 'Adjective', 'SER' = 3.27)) == pred_adj_m2
+predict(m2, data.frame('POS' = 'Noun', 'SER' = 3.27)) == pred_noun_m2
+predict(m2, data.frame('POS' = 'Verb', 'SER' = 3.27)) == pred_verb_m2
+```
+
+
+
+
+
+
+# Zentrieren der SER-Werte: besser interpretierbar
+
+Intercept ist nun der Mittelwert über Wortkategorien und dem mittleren SER-Wert
+```{r}
+#| echo: true
+data_filtered <- data_filtered |>
+  mutate(SER_c = SER - mean(data_filtered$SER))
+
+m3 <- lm(Iconicity ~ POS*SER_c, data = data_filtered)
+tidy(m3) |> select(term, estimate)
+
+```

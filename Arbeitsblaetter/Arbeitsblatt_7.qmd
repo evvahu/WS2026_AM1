@@ -1,0 +1,40 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Arbeitsblatt 6: Logistische Regression"
+author: "Eva Scheel"
+format:
+  pdf:
+    toc: false
+    number-sections: true
+    colorlinks: true
+bibliography: ../references.bib
+---
+
+
+# Informationen
+
+- **Abgabe**: bis zur Sitzung vom 16.12.2026, 24:00 per Email an eva.scheel-huber\@uni-koeln.de
+- **Abgabeformat**: R-Skript, Dateiname: [NACHNAME]_AB7.R
+- **benötigte Daten**: ShapeBias_Data.csv, auf [Sciebo](https://uni-koeln.sciebo.de/s/3Hkpqf8WEnnsydd) verfügbar
+
+
+# Datensatz
+
+In diesem Arbeitsblatt verwenden wir den Datensatz aus der Studie von @ettinger2022.
+Beim Lernen von neuen Wörtern weisen Kinder die Tendenz auf, neue Wörter mit Objekten anhand ihrer Ähnlichkeit der Form zu bereits bekannten Wörtern zu verbinden (*Shape Bias*). @ettinger2022 untersuchen, ob dieser *Bias* kulturell bedingt oder angeboren ist. Hierzu vergleichen sie in einer Reihe von Experimenten amerikanische Kinder und Erwachsene mit Kindern und Erwachsenen aus einer indigenen Bevölkerung (*Tsimane'*) aus dem bolivischen Amazonas. In den Experimenten lernen die Teilnehmenden ein Wort eines unbekannten Objektes mit einer bestimmten Farbe, Form und Material. Im Anschluss hören sie ein  weiteres Wort und werden aufgefordert, aus mehreren Objekten ein neues Objekt auszuwählen, welches diesem Wort entsprechen soll. Wenn die Wahl anhand der Form des Objektes getroffen wird, würde man von einem *Shape Bias* ausgehen. 
+
+In diesem Arbeitsblatt werdet ihr eine logistiche Regression anpassen, um rauszufinden, ob *Altersgruppe* und *Herkunft* einen Einfluss auf die Wahrscheinlichkeit, dass das neue Objekt anhand dessen Form oder nicht gewählt wird.
+
+# Aufgaben
+
+1.1 Lese den Datensatz ein und erstelle eine neue Spalte mit einer binären Kodierung von *Choice* (Form oder nicht Form).   
+1.2 Wandle die Prädiktorvariablen in `Factors` um und schau dir die Kodierung an. Für die Kodierung benutzen wir *Treatment coding*.   
+1.3 Passe eine logistische Regression mit der Funktion `glm()` an. Achtung: Du musst die Familie der Verteilung (also `binomial`) als Argument in der Funktion angeben.   
+1.4 Schaue dir die Koeffizienten an. Welche Schlüsse kann man daraus ziehen?   
+1.5 Rechne die Wahrscheinlichkeit, dass Tsimane-Kinder einen *Shape bias* haben, aus. Um die Logits in Wahrscheinlichkeiten umzurechnen, kannst du die Funktion `plogis()` verwenden.   
+
+
+# Quellen
+
+
+

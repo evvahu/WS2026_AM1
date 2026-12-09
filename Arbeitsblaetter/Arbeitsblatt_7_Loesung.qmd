@@ -1,0 +1,128 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Arbeitsblatt 7: Lösung"
+author: "Eva Scheel"
+format:
+  pdf:
+    toc: false
+    number-sections: true
+    colorlinks: true
+bibliography: ../references.bib
+---
+
+# Vorbereitung
+```{r}
+#| echo: true
+#| warning: false
+library(tidyverse)
+library(patchwork)
+library(broom)
+
+```
+
+## Daten einlesen
+```{r}
+#| echo: true
+data_shape <- read.csv('/Users/evascheel/Downloads/egc9y-osfstorage-archive/ShapeBias_Data.csv') |>
+    mutate(shape = ifelse(Choice == 'Shape', 'shape', 'not_shape'))
+
+colSums(is.na(data_shape)) # no column that we care about contains any NAs
+
+```
+
+
+## Modellvorbereitung
+```{r}
+#| echo: true
+data_shape$shape <- as.factor(data_shape$shape)
+levels(data_shape$shape)
+data_shape$Location <- factor(data_shape$Location, levels= c('US', 'Bolivia'))
+contrasts(data_shape$Location)
+data_shape$AgeGroup <- factor(data_shape$AgeGroup, levels= c('Adults', 'Children'))
+contrasts(data_shape$AgeGroup)
+```
+
+## Modellanpassung
+
+```{r}
+#| echo: true
+m1 <- glm(shape ~ 1 + Location + AgeGroup, data = data_shape, family='binomial')
+
+```
+
+## Interpretieren der Resultate
+
+```{r}
+#| echo: true
+tidy(m1) |> select(term, estimate)
+```
+
+- *Intercept*: Log-odds von *shape* in USA und Erwachsenen
+- *LocationBolivia*: Wie viele Log-Odds Tsimaneleute von Erwachsenen aus der USA abweichen
+- *AgeGroupChildren*: Wie viele Log-Odds Kinder von Erwachsenenen aus der USA abweichen
+
+
+```{r}
+intercept <- coef(m1)['(Intercept)']
+slope_country <- coef(m1)['LocationBolivia']
+slope_children <- coef(m1)['AgeGroupChildren']
+
+# Erwachsene + USA:
+plogis(intercept + slope_country * 0 + slope_children * 0) 
+# Erwachsene + Tsimane:
+plogis(intercept + slope_country * 1 + slope_children * 0) 
+# Kinder + USA
+plogis(intercept + slope_country * 0 + slope_children * 1) 
+# Kinder + Tsimane
+plogis(intercept + slope_country * 1 + slope_children * 1) 
+
+```
+
+- Erwachsene und dann Kinder aus der USA wählen am wahrscheinlichsten den Gegenstand der die gleiche Form hat
+- Tsimane-Kinder weisen am wenigsten einen *Shape bias* auf. 
+
+
+# Neues Modell mit Interaktion
+
+- Wieso könnte es sinnvoll seine Interaktion zwischen Herkunft und Altersgruppe einzufügen?
+    - Ob eine Kultur oder Altersgruppe einen *Shape Bias* hat könnte womöglich abhängig von der Kultur bzw. Altergruppe sein. 
+
+## Modellanpassung
+```{r}
+#| echo: true
+m1.interaktion <- glm(shape ~ 1 + Location * AgeGroup, data = data_shape, family='binomial')
+
+```
+
+
+## Interpretieren der Resultate
+
+```{r}
+#| echo: true
+tidy(m1.interaktion) |> select(term, estimate)
+```
+
+- *Intercept*: Log-odds von *shape* in USA und Erwachsenen
+- *LocationBolivia*: Wie viele Log-Odds erwachsene Tsimaneleute von Erwachsenen aus der USA abweichen
+- *AgeGroupChildren*: Wie viele Log-Odds Kinder von Erwachsenenen aus der USA abweichen
+- *LocationBolivia:AgeGroupChildren*: wie viel Tsimane-Kinder zusätzlich abweichen 
+
+
+```{r}
+intercept_inter <- coef(m1.interaktion)['(Intercept)']
+slope_country_inter <- coef(m1.interaktion)['LocationBolivia']
+slope_children_inter <- coef(m1.interaktion)['AgeGroupChildren']
+slope_interaction_inter <- coef(m1.interaktion)['LocationBolivia:AgeGroupChildren']
+
+# Erwachsene + USA:
+plogis(intercept + slope_country_inter * 0 + slope_children_inter * 0 + slope_interaction_inter * 0) 
+# Erwachsene + Tsimane:
+plogis(intercept + slope_country_inter * 1 + slope_children_inter * 0 + slope_interaction_inter * 0) 
+# Kinder + USA
+plogis(intercept + slope_country_inter * 0 + slope_children_inter * 1 + slope_interaction_inter * 0) 
+# Kinder + Tsimane
+plogis(intercept + slope_country_inter * 1 + slope_children_inter * 1  + slope_interaction_inter * 1) 
+
+```
+
+- Resultate ändern sich nur wenig, allgemeine Trends bleiben erhalten -> Interaktion ist nicht nötig. 
