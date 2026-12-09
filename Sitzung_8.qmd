@@ -460,7 +460,8 @@ plogis(intercept + slope *1)
 
 ## Nächstes Mal
 
-- Fragen bisher klären und Arbeiten an der Projektarbeit
+- Rückblick + Fragen klären
+- Arbeiten an der Projektarbeit
 - auf nächstes Mal: Paper lesen, Datensatz runterladen und sich mit Variablen vertraut machen
 - Arbeitsblatt 7 (nächste Folie)
 

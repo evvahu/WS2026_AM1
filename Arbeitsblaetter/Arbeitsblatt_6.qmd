@@ -11,7 +11,7 @@ bibliography: ../references.bib
 ---
 
 
-## Informationen
+# Informationen
 
 - **Abgabe**: bis spätestens am 8.12.2026, 24:00 per email an eva.scheel-huber\@uni-koeln.de
 - **Abgabeformat**: R-Skript, Dateiname: [NACHNAME]_AB6.R

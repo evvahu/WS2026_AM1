@@ -23,7 +23,7 @@ library(broom)
 ## Daten einlesen
 ```{r}
 #| echo: true
-data_shape <- read.csv('/Users/evascheel/Downloads/egc9y-osfstorage-archive/ShapeBias_Data.csv') |>
+data_shape <- read.csv('../datasets/ShapeBias_Data.csv') |>
     mutate(shape = ifelse(Choice == 'Shape', 'shape', 'not_shape'))
 
 colSums(is.na(data_shape)) # no column that we care about contains any NAs
