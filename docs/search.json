@@ -1,0 +1,702 @@
+[
+  {
+    "objectID": "Sitzung_2.html#übersicht",
+    "href": "Sitzung_2.html#übersicht",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht\nHeute: einzige Sitzung in der wir uns ausschließlich mit R befassen. Danach “Learning by Doing”!\n\nkurze Übersicht zu R\nDaten importieren und bearbeiten (mit tidyverse)"
+  },
+  {
+    "objectID": "Sitzung_2.html#übersicht-1",
+    "href": "Sitzung_2.html#übersicht-1",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht\nHeute: einzige Sitzung in der wir uns ausschließlich mit R befassen. Danach “Learning by Doing”!\n\nkurze Übersicht zu R\nDaten importieren und bearbeiten (mit tidyverse)\n\nKonnten alle R, RStudio und Tidyverse runterladen?"
+  },
+  {
+    "objectID": "Sitzung_2.html#grundlagen",
+    "href": "Sitzung_2.html#grundlagen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Grundlagen",
+    "text": "Grundlagen\nBefehle ausführen\nR als Taschenrechner\n\n2 + 8\n\n[1] 10\n\n2 - 8\n\n[1] -6\n\n\n\n2 * 8\n\n[1] 16\n\n2 / 8\n\n[1] 0.25\n\n\n\nlog(2)\n\n[1] 0.6931472"
+  },
+  {
+    "objectID": "Sitzung_2.html#reproduzierbares-arbeiten",
+    "href": "Sitzung_2.html#reproduzierbares-arbeiten",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Reproduzierbares Arbeiten",
+    "text": "Reproduzierbares Arbeiten\nSkripte\n\n\n\nWir benutzen Skripte um das, was wir programmieren, zu speichern, weiter zu verwenden und zu entwickeln und um unseren Code reproduzierbar zu machen.\nSkripte können wir ganz einfach in RStudio erstellen\n\n\n\n\nMit # bauen wir Kommentare in unsere Skripte ein, um unseren Code zu erklären (nicht nur für andere sondern auch für uns in Zukunft)"
+  },
+  {
+    "objectID": "Sitzung_2.html#probieren-wir-das-mal-aus",
+    "href": "Sitzung_2.html#probieren-wir-das-mal-aus",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Probieren wir das mal aus…",
+    "text": "Probieren wir das mal aus…\n\n\n\nDatensatz und Skript runterladen\nProjekt erstellen\nSkript öffnen"
+  },
+  {
+    "objectID": "Sitzung_2.html#datenverarbeitung",
+    "href": "Sitzung_2.html#datenverarbeitung",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Datenverarbeitung",
+    "text": "Datenverarbeitung\nWir gehen nun durch die folgenden Schritten durch:\n\nDaten importieren\nDaten untersuchen\nDaten ändern, reiningen und vorverarbeiten\nDaten speichern"
+  },
+  {
+    "objectID": "Sitzung_2.html#hilfe",
+    "href": "Sitzung_2.html#hilfe",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Hilfe!",
+    "text": "Hilfe!\n\nStackOverflow\nCheatsheets: PDFs, die eine Übersicht und Erklärungen sowie Beispiele zu bestimmten Funktionen geben (z.B. Data Transformation with dplyr)\nVignettes (z.B. vignette(\"dplyr\")): ausführliche Erklärungen zu Libraries, normalerweise verfasst durch den Autor der Library\n?read.csv() oder help(read.csv)\nOnline-Lehrbuch: R for Data Science (Wickham et al. 2023)"
+  },
+  {
+    "objectID": "Sitzung_2.html#nächste-sitzung",
+    "href": "Sitzung_2.html#nächste-sitzung",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Nächste Sitzung",
+    "text": "Nächste Sitzung\n\nam 28.10: keine Sitzung (Fakultätstag)\nbis zum 3.11 24:00: Einreichen Aufgabenblatt 1 per Email an mich\n4.11: Deskriptive Statistik I"
+  },
+  {
+    "objectID": "Sitzung_2.html#quellen",
+    "href": "Sitzung_2.html#quellen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Quellen",
+    "text": "Quellen\n\n\n\n\nNettle, Daniel. 1999. Linguistic Diversity. Oxford: Oxford University Press.\n\n\nWickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. R for Data Science (2e): Import, Tidy, Transform, Visualize and Model Data. O’Reilly."
+  },
+  {
+    "objectID": "Sitzung_3.html#übersicht",
+    "href": "Sitzung_3.html#übersicht",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht\n\nAufgabenblatt 1\nDeskriptive Statistik I\n\nSchwerpunkt heute: Maße der zentralen Tendenz (Mittelwerte) und Maße von Streuung"
+  },
+  {
+    "objectID": "Sitzung_3.html#deskriptive-statistik",
+    "href": "Sitzung_3.html#deskriptive-statistik",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Deskriptive Statistik",
+    "text": "Deskriptive Statistik\nBeschreiben einer Stichprobe\n\n\nWieso?\n\nMuster erkennen\neinen Eindruck von den Daten bekommen\nDaten darstellen und kommunizieren\nmöglicherweise auch Fehler oder Auffälligkeiten finden\n\n\nWie?\n\nCharakteristika von Verteilungen\nVisualisierungen"
+  },
+  {
+    "objectID": "Sitzung_3.html#deskriptive-und-inferentielle-statistik",
+    "href": "Sitzung_3.html#deskriptive-und-inferentielle-statistik",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Deskriptive und Inferentielle Statistik",
+    "text": "Deskriptive und Inferentielle Statistik\nDeskriptive Statistik: Beschreiben einer Stichprobe\nInferentielle Statistik: Erlaubt es anhand einer Stichprobe Aussagen über eine Population zu machen"
+  },
+  {
+    "objectID": "Sitzung_3.html#deskriptive-und-inferentielle-statistik-1",
+    "href": "Sitzung_3.html#deskriptive-und-inferentielle-statistik-1",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Deskriptive und Inferentielle Statistik",
+    "text": "Deskriptive und Inferentielle Statistik\nDeskriptive Statistik: Beschreiben einer Stichprobe\nInferentielle Statistik: Erlaubt es anhand einer Stichprobe Aussagen über eine Population zu machen\nIn Wirklichkeit ist die Grenze aber unscharf…"
+  },
+  {
+    "objectID": "Sitzung_3.html#deskriptive-statistik-1",
+    "href": "Sitzung_3.html#deskriptive-statistik-1",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Deskriptive Statistik",
+    "text": "Deskriptive Statistik\n\nWahrscheinlichkeitsverteilungen und Charakteristika deren:\n\nMaße der zentralen Tendenz (= Lagemaße)\nStreuungsmaße (= Dispersionsmaße)"
+  },
+  {
+    "objectID": "Sitzung_3.html#verteilungen",
+    "href": "Sitzung_3.html#verteilungen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Verteilungen",
+    "text": "Verteilungen\n\n\n\nempirisch beobachtete Verteilung: beschreibt unsere Stichprobe\ntheoretische Verteilung (normalerweise Wahrscheinlichkeitsverteilungen): theoretische Verteilung von der eine Stichprobe generiert wurde (mehr nächstes Mal)\nWahrscheinlichkeitsverteilung: Funktion, welche Ereignissen ihre Wahrscheinlichkeiten zuordnet\n\n\nz.B. Normalverteilung (oder Gauß-Verteilung)"
+  },
+  {
+    "objectID": "Sitzung_3.html#streuungsmaße-dispersion",
+    "href": "Sitzung_3.html#streuungsmaße-dispersion",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Streuungsmaße (Dispersion)",
+    "text": "Streuungsmaße (Dispersion)\n\nWie unterscheiden sich diese Verteilungen?\n\nunterschiedliche Mittelwerte\nunterschiedliche Streuung"
+  },
+  {
+    "objectID": "Sitzung_3.html#nächstes-mal",
+    "href": "Sitzung_3.html#nächstes-mal",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Nächstes Mal",
+    "text": "Nächstes Mal\n\nOnline! Zoom-link folgt\nAB2\nmehr über die Normalverteilung und Wahrscheinlichkeitsverteilungen\nAusreißer, Normalisierungsmaße\nVisualisierungen"
+  },
+  {
+    "objectID": "Sitzung_3.html#lernziele",
+    "href": "Sitzung_3.html#lernziele",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lernziele",
+    "text": "Lernziele\n\nmit zentralen Maßen der Tendenz (arithmetisches Mittel, Median, Modus) vertraut sein, wissen wie sie sich in unterschiedlichen Verteilungen verhalten und für welche Daten welches Maß angebracht ist.\nmit Streuungsmaßen (insbesondere Standardabweichung und Interquartilsabstand) vertraut sein, sie interpretieren und berechnen zu können.\nden Unterschied zwischen theoretischen und empirisch beobachteten Verteilungen zu kennen"
+  },
+  {
+    "objectID": "Sitzung_4.html#übersicht",
+    "href": "Sitzung_4.html#übersicht",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht\n\nRückblick und Aufgabenblatt 2\nDeskriptive Statistik II"
+  },
+  {
+    "objectID": "Sitzung_4.html#rückblick-deskriptive-statistik-i",
+    "href": "Sitzung_4.html#rückblick-deskriptive-statistik-i",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Rückblick: Deskriptive Statistik I",
+    "text": "Rückblick: Deskriptive Statistik I\n\nmit zentralen Maßen der Tendenz (arithmetisches Mittel, Median, Modus) vertraut sein, wissen wie sie sich in unterschiedlichen Verteilungen verhalten und für welche Daten welches Maß angebracht ist.\nmit Streuungsmaßen (insbesondere Standardabweichung und Interquartilsabstand) vertraut sein, sie interpretieren und berechnen zu können.\nden Unterschied zwischen theoretischen und empirisch beobachteten Verteilungen zu kennen"
+  },
+  {
+    "objectID": "Sitzung_4.html#aufgabenblatt-2",
+    "href": "Sitzung_4.html#aufgabenblatt-2",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Aufgabenblatt 2",
+    "text": "Aufgabenblatt 2"
+  },
+  {
+    "objectID": "Sitzung_4.html#heutige-sitzung",
+    "href": "Sitzung_4.html#heutige-sitzung",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Heutige Sitzung",
+    "text": "Heutige Sitzung\n\nNormalisierungsmaße\nÜberprüfen auf Normalverteilung\nEigenschaften der Normalverteilung\nandere Verteilungen\nVisualisierungen"
+  },
+  {
+    "objectID": "Sitzung_4.html#normalisierungsmaße",
+    "href": "Sitzung_4.html#normalisierungsmaße",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Normalisierungsmaße",
+    "text": "Normalisierungsmaße\n\nIn manchen Situationen werden Werte normalisiert. Z.B…\n\n… wenn unsere Daten nicht normalverteilt sind\n… um die Berechnen gewisser Parameter eines Modells zu ermöglichen/erleichtern\n… um Daten besser interpretieren zu können\n\nWir besprechen zwei Wege, Daten zu normalisieren:\n\nLogarithmus\nz-Wert"
+  },
+  {
+    "objectID": "Sitzung_4.html#normalverteilung",
+    "href": "Sitzung_4.html#normalverteilung",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Normalverteilung",
+    "text": "Normalverteilung\nWie überprüft man, ob eine Stichprobe normalverteilt ist?\n\nviele statistische Methoden (v.a. Inferentielle Statistik (später im Kurs)) erfordern, dass die Daten normalverteilt sind\nWie überprüfen wir das?\n\n\nvon The English Lexicon Project (Balota et al. 2007)"
+  },
+  {
+    "objectID": "Sitzung_4.html#weitere-verteilungen",
+    "href": "Sitzung_4.html#weitere-verteilungen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Weitere Verteilungen",
+    "text": "Weitere Verteilungen\n\nNormalverteilungen gelten nur für kontinuierliche Daten, die normalverteilt sind\nGrenzfall: z.B. Umfragewerte auf einer Likert-Skala\n\nIch sprich fließend Kölsch: trifft zu (1), trifft eher zu (2), teils-teils (3), trifft eher nicht zu (4), trifft nicht zu (5)\n\n\nWas für andere Datentypen gibt es?"
+  },
+  {
+    "objectID": "Sitzung_4.html#grafiken-mit-ggplot2",
+    "href": "Sitzung_4.html#grafiken-mit-ggplot2",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Grafiken mit ggplot2",
+    "text": "Grafiken mit ggplot2\nWir werden uns folgende drei Grafiktypen anschauen:"
+  },
+  {
+    "objectID": "Sitzung_4.html#nächstes-mal",
+    "href": "Sitzung_4.html#nächstes-mal",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Nächstes Mal",
+    "text": "Nächstes Mal\n\nWieder vor Ort\nAB3\nThema: lineare Modelle\n\nlest Kapitel 4 in Winter (2020)"
+  },
+  {
+    "objectID": "Sitzung_4.html#lernziele",
+    "href": "Sitzung_4.html#lernziele",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lernziele",
+    "text": "Lernziele\n\nz-Werte und Logarithmus als Normalisierungsmaße kennen und wissen, in welchen Fällen man sie anwenden kann\nwissen, wie man eine Stichprobe optisch auf Normalverteilung überprüfen kann\nEigenschaften, insbesondere die 68-95-99.7-Regel, einer Wahrscheinlichkeitsverteilung kennen\nwissen, wie man mit pnorm Wahrscheinlichkeiten von gewissen Bereichen in den Daten ausrechnen kann"
+  },
+  {
+    "objectID": "Sitzung_4.html#referenzen",
+    "href": "Sitzung_4.html#referenzen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Referenzen",
+    "text": "Referenzen\n\n\n\n\nBalota, David A, Melvin J Yap, Keith A Hutchison, et al. 2007. “The English Lexicon Project.” Behavior Research Methods 39 (3): 445–59.\n\n\nLevshina, Natalia. 2015. How to Do Linguistics with r. John Benjamins Publishing Company.\n\n\nWinter, Bodo. 2020. Statistics for Linguists: An Introduction Using r. New York; London: Routledge."
+  },
+  {
+    "objectID": "Sitzung_7.html#übersicht",
+    "href": "Sitzung_7.html#übersicht",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht\n\nRückblick\nkategoriale Prädiktorvariablen\nInteraktionen\n(Modulprüfung)"
+  },
+  {
+    "objectID": "Sitzung_7.html#rückblick",
+    "href": "Sitzung_7.html#rückblick",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Rückblick",
+    "text": "Rückblick\nMultiple Regression: Von einer zu mehreren Prädiktorvariablen\n\\(y = b_{0} + b_{1}\\text{Log10Freq} + b_{2}\\text{Wortlänge} + e\\)\n\nWas bedeutet \\(b_{0}\\)?\nWas bedeutet \\(b_{1}\\)?\nWas bedeutet \\(b_{2}\\)?\n\n\n\nb0: vorhergesagter Wert wenn Log10Freq = 0 und Wortlänge = 0\nb1: Koeffizient der Worthäufigkeit, wenn b2 konstant gehalten wird\nb2: Koeffizient der Wortlänge, wenn b1 konstant gehalten wird"
+  },
+  {
+    "objectID": "Sitzung_7.html#kategoriale-prädiktorvariablen",
+    "href": "Sitzung_7.html#kategoriale-prädiktorvariablen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Kategoriale Prädiktorvariablen",
+    "text": "Kategoriale Prädiktorvariablen\nWie können wir kategoriale Prädiktorvariablen im Modell hinzufügen?\n→ Mit Zahlen, aber wie?"
+  },
+  {
+    "objectID": "Sitzung_7.html#kategoriale-prädiktorvariablen-1",
+    "href": "Sitzung_7.html#kategoriale-prädiktorvariablen-1",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Kategoriale Prädiktorvariablen",
+    "text": "Kategoriale Prädiktorvariablen\nBeispiel: Verarbeiten von Relativsätzen\nSelf-paced-reading-Studie von Gibson et al. (2005) über das Verarbeiten von Relativsätzen\nzwei Bedingungen:\n\nBezug auf das Subjekt: z.B. “The reporter who attacked the senator admitted the error”\nBezug auf das Objekt: z.B. “The reporter who the senator attacked admitted the error”"
+  },
+  {
+    "objectID": "Sitzung_7.html#kategoriale-prädiktorvariablen-2",
+    "href": "Sitzung_7.html#kategoriale-prädiktorvariablen-2",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Kategoriale Prädiktorvariablen",
+    "text": "Kategoriale Prädiktorvariablen\n\nKodierung von kategorialen Prädiktorvariablen wird contrast coding genannt.\ntheoretisch könnte man irgendwelche Zahlen den unterschiedlichen Werten zuordnen. Um das Modell aber besser interpretieren zu können, gibt es gewisse Standardkodierungen\n\n\nTreatment coding\nSum coding"
+  },
+  {
+    "objectID": "Sitzung_7.html#kategoriale-prädiktorvariablen-3",
+    "href": "Sitzung_7.html#kategoriale-prädiktorvariablen-3",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Kategoriale Prädiktorvariablen",
+    "text": "Kategoriale Prädiktorvariablen\nTreament coding\n\nReferenzlevel = 0 (Intercept)\ndie anderen Werte werden damit verglichen\n\n(Was wir oben bereits getan haben)"
+  },
+  {
+    "objectID": "Sitzung_7.html#kategoriale-prädiktorvariablen-4",
+    "href": "Sitzung_7.html#kategoriale-prädiktorvariablen-4",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Kategoriale Prädiktorvariablen",
+    "text": "Kategoriale Prädiktorvariablen\nSum coding\n\nder Mittelwert (mean) ist die Referenz\ndie Werte werden mit dem Mittelwert verglichen\n\n\ncontrasts(data_gibson$condition) &lt;- contr.sum(2) # Funktion für sum coding\ncontrasts(data_gibson$condition)\n\n        [,1]\nsubjgap    1\nobjgap    -1\n\n\n\nm3.lz &lt;- lm(rawRT ~ 1 + condition, data = data_gibson)\nm3.lz\n\n\nCall:\nlm(formula = rawRT ~ 1 + condition, data = data_gibson)\n\nCoefficients:\n(Intercept)   condition1  \n     420.22       -51.14"
+  },
+  {
+    "objectID": "Sitzung_7.html#kategoriale-prädiktorvariablen-5",
+    "href": "Sitzung_7.html#kategoriale-prädiktorvariablen-5",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Kategoriale Prädiktorvariablen",
+    "text": "Kategoriale Prädiktorvariablen\nKategoriale Prädiktorvariablen mit mehr als zwei Levels\nDatensatz von Warriner (2013): Wie werden Adjektive unterschiedlicher Sinne (z.B. Geruch) bewertet (emotional valence rating)?\n\n\n       Word      Val    AbsVal       Sent   AbsSent DominantModality\n1  abrasive 5.398113 0.8437006 0.19485185 0.4867419            Touch\n2 absorbent 5.876667 0.8867942 0.14704167 0.5177123            Sight\n3    aching 5.233370 1.1878343 0.05402299 0.5811500            Touch\n4    acidic 5.539592 1.0944267 0.14097917 0.5505248            Taste\n5     acrid 5.173947 1.1986031 0.27927027 0.7524067            Smell\n6  adhesive 5.240000 0.7048216 0.19104762 0.4277649            Touch\n\n\n[1] \"Touch\" \"Sight\" \"Taste\" \"Smell\" \"Sound\""
+  },
+  {
+    "objectID": "Sitzung_7.html#interaktionen",
+    "href": "Sitzung_7.html#interaktionen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Interaktionen",
+    "text": "Interaktionen\n\n\nWas ist eine Interaktion?\n\n\nwenn der Einfluss eines Prädiktors auf die Antwortvariable von einem anderen Prädiktor abhängt\nBeispiel Pflanzenwachstum (McElreath 2018):\n\nWie stark hängt Pflanzenwachstum (=Antwortvariable) von Wasseraufnahme (Prädiktor 1) und Sonnenexposition (Prädiktor 2) ab?\nnur wenn sowohl Prädiktor 1 und Prädiktor 2 vorkommen, beeinflussen sie den Pflanzenwachstum\nzwischen Prädiktor 1 und Prädiktor 2 herrscht also eine Interaktion vor\n\n\n\n\n\n\n\nVon Wikipedia, abgerufen 27.11.2026"
+  },
+  {
+    "objectID": "Sitzung_7.html#interaktionen-1",
+    "href": "Sitzung_7.html#interaktionen-1",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Interaktionen",
+    "text": "Interaktionen\nWas ist eine Interaktion?\n\nEin linguistisches Beispiel:\n\nFrage: Verstehen drei- und fünfjährige Kinder Passivsätze?\nAntwortvariable: Accuracy\nPrädiktorvariablen: Struktur (Aktiv und Passiv) und Alter (Drei- und Fünfjährige)\n\nWieso könnte es hier angebracht sein, eine Interaktion zwischen Struktur und Alter einzufügen?"
+  },
+  {
+    "objectID": "Sitzung_7.html#interaktionen-2",
+    "href": "Sitzung_7.html#interaktionen-2",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Interaktionen",
+    "text": "Interaktionen\nzwei Prädiktorvariablen\n\\(y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + e\\)\nzwei Prädiktorvariablen + Interaktion\n\\(y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + b_{3}(x_{1} \\times x_{2}) +  e\\)"
+  },
+  {
+    "objectID": "Sitzung_7.html#interaktionen-3",
+    "href": "Sitzung_7.html#interaktionen-3",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Interaktionen",
+    "text": "Interaktionen\nInteraktion zwischen numerischen Prädiktoren\nNoch einmal Reaktionszeit aus dem English Lexicon Project (Balota et al. 2007)"
+  },
+  {
+    "objectID": "Sitzung_7.html#modulprüfung",
+    "href": "Sitzung_7.html#modulprüfung",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Modulprüfung",
+    "text": "Modulprüfung\nDieser Kurs wird in zwei Bachelor-Modulen angeboten: AM1 und SM1 Umfang der Arbeit hängt vom Modul ab.\n\nAM1: “Schriftliche Prüfung: Kurze Hausarbeit zu einem Thema des Seminars (3000 Wörter).”\nSM1: “Schriftliche Prüfung: Hausarbeit (5000 Wörter), die im Anschluss an eines der beiden Seminare geschrieben werden kann.”"
+  },
+  {
+    "objectID": "Sitzung_7.html#modulprüfung-1",
+    "href": "Sitzung_7.html#modulprüfung-1",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Modulprüfung",
+    "text": "Modulprüfung\nThemenwahl\nrelativ frei, solange das Thema was mit Quantitativer Linguistik und/oder statistichen Methoden zu tun hat.\nHier einige konkrete Ideen:\n\npraktische Arbeit\nLektürenarbeit"
+  },
+  {
+    "objectID": "Sitzung_7.html#lernziele",
+    "href": "Sitzung_7.html#lernziele",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lernziele",
+    "text": "Lernziele\n\nwissen, wie man kategoriale Variablen als Prädiktoren in ein lineares Regressionsmodell einfügt\nwissen, wie man die Koeffizienten von kategorialen Prädiktoren interpretiert\nzwei Möglichkeiten von Contrast Coding kennen: Treatment coding und Sum coding\nwissen, was Interaktionen sind, wie man sie modelliert und deren Koeffizienten interpretiert"
+  },
+  {
+    "objectID": "Sitzung_7.html#nächstes-mal",
+    "href": "Sitzung_7.html#nächstes-mal",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Nächstes Mal",
+    "text": "Nächstes Mal\n\nArbeitsblatt 6"
+  },
+  {
+    "objectID": "Sitzung_7.html#references",
+    "href": "Sitzung_7.html#references",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "References",
+    "text": "References\n\n\n\n\nBalota, David A, Melvin J Yap, Keith A Hutchison, et al. 2007. “The English Lexicon Project.” Behavior Research Methods 39 (3): 445–59.\n\n\nGibson, Edward, Timothy Desmet, Daniel Grodner, Duane Watson, and Kara Ko. 2005. “Reading Relative Clauses in English.” Cognitive Linguistics 16 (2): 313.\n\n\nMcElreath, Richard. 2018. Statistical rethinking: A Bayesian course with examples in R and Stan. CRC Press.\n\n\nWarriner, Kuperman, A. B. 2013. “Norms of Valence, Arousal, and Dominance for 13,915 English Lemmas.” Behavior Research Methods 45: 1191–207.\n\n\nWinter, Bodo. 2020. Statistics for Linguists: An Introduction Using r. New York; London: Routledge.\n\n\nWinter, B., M. Perlman, L. K. Perry, and G. Lupyan. 2017. “Which words are most iconic? Iconicity in English sensory words.” Interaction Studies 18 (3): 433--454."
+  },
+  {
+    "objectID": "Sitzung_6.html#übersicht",
+    "href": "Sitzung_6.html#übersicht",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht\n\nRückblick und Aufgabenblatt 4\nMultiple Lineare Regression\nkategoriale Prädiktorvariablen (*verschoben auf Sitzung 7)\nProjektarbeit"
+  },
+  {
+    "objectID": "Sitzung_6.html#rückblick",
+    "href": "Sitzung_6.html#rückblick",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Rückblick",
+    "text": "Rückblick\nLineare Regression\nDie beiden Parameter/Koeffizienten, die ein Lineares Regressionsmodell definieren:\n\ny-Achsenabschnitt (intercept): der Punkt, an dem die Linie die y-Achse schneidet\nSteigung (slope) \\(b_{1}  = \\frac{\\Delta y}{\\Delta x}\\)\n\n\nAusschreiben der allgemeinen Formel:\n\n\\(y = b_{0} + b_{1} * x\\)"
+  },
+  {
+    "objectID": "Sitzung_6.html#aufgabenblatt-4",
+    "href": "Sitzung_6.html#aufgabenblatt-4",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Aufgabenblatt 4",
+    "text": "Aufgabenblatt 4\n\nm1$coefficients # ms-Scale\n\n(Intercept)   Log10Freq \n  906.70366   -86.43489 \n\nm2$coefficients # log-Scale\n\n(Intercept)   Log10Freq \n 2.95862958 -0.04902523"
+  },
+  {
+    "objectID": "Sitzung_6.html#multiple-lineare-regression",
+    "href": "Sitzung_6.html#multiple-lineare-regression",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Multiple lineare Regression",
+    "text": "Multiple lineare Regression\nvon einer zu mehreren Prädiktorvariablen\n\\(y = b_{0} + b_{1}x + b_{2}x + ...+ e\\)\n\n\n\n\n\n\n→ mehr als nur einen Steigungskoeffizienten"
+  },
+  {
+    "objectID": "Sitzung_6.html#adjusted-r2",
+    "href": "Sitzung_6.html#adjusted-r2",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Adjusted \\(R^{2}\\)",
+    "text": "Adjusted \\(R^{2}\\)\nIn der Modellzusammenfassung in R wird sowohl der \\(R^{2}\\) wie auch der \\(Adjusted R^{2}\\) angegeben\n\n\n\nCall:\nlm(formula = log_rt ~ 1 + Log10Freq + length, data = rts)\n\nResiduals:\n      Min        1Q    Median        3Q       Max \n-0.296134 -0.032751 -0.003248  0.028867  0.252636 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  2.8738734  0.0011540 2490.41   &lt;2e-16 ***\nLog10Freq   -0.0391656  0.0003149 -124.37   &lt;2e-16 ***\nlength       0.0104197  0.0001261   82.66   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 0.04724 on 33072 degrees of freedom\nMultiple R-squared:  0.5151,    Adjusted R-squared:  0.515 \nF-statistic: 1.756e+04 on 2 and 33072 DF,  p-value: &lt; 2.2e-16\n\n\n\n\nder Adjusted \\(R^{2}\\) misst genauso, wie gut die Prädiktorvariablen die Antwortvariable vorhersagt\nder Adjusted \\(R^{2}\\) ist aber ein konservativeres Maß als der \\(R^{2}\\) weil er ein penalizing term enthält, der die Anzahl an Prädiktorvariablen miteinbezieht\nverhindert Overfitting"
+  },
+  {
+    "objectID": "Sitzung_6.html#lineare-regression-anforderungen",
+    "href": "Sitzung_6.html#lineare-regression-anforderungen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lineare Regression: Anforderungen",
+    "text": "Lineare Regression: Anforderungen\n\nNormalität und Homoskedastizität der Residuen\nKollinearität"
+  },
+  {
+    "objectID": "Sitzung_6.html#projektarbeit",
+    "href": "Sitzung_6.html#projektarbeit",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Projektarbeit",
+    "text": "Projektarbeit\nZiel: Eigenständig das Gelernte an einem “echten” Datensatz umsetzen\nDas heißt:\n\nDaten einlesen\ndeskriptiver Überblick über die Daten\nModellanpassung\nModellinterpretation"
+  },
+  {
+    "objectID": "Sitzung_6.html#projektarbeit-1",
+    "href": "Sitzung_6.html#projektarbeit-1",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Projektarbeit",
+    "text": "Projektarbeit\nInformationen\n\n\nalleine oder in Gruppen bis max. 3 Personen\nAbgabe:\n\nFormat: R-Skript und zusätzlicher Bericht (Stichpunkte reichen) mit Begründung für das gewählte Modell und die Resultate (inkl. Interpretation)\nTermin: 26.1.2026\n\nIn der letzten Sitzung vor Weihnachten (16.12.2026) könnt ihr an eurem Projekt arbeiten und Fragen stellen.\nEinige Aufgabenblätter dienen der weiteren Vorbereitung der Projektarbeit\n\nz.B. auf nächste Woche: Datensatz auswählen\n\n\n\nFragen?"
+  },
+  {
+    "objectID": "Sitzung_6.html#nächstes-mal",
+    "href": "Sitzung_6.html#nächstes-mal",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Nächstes Mal",
+    "text": "Nächstes Mal\n\n“Arbeitsblatt 5”\nInteraktionen und Logistische Regression\nModulprüfung"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "",
+    "text": "Kursbeschreibung\nKursleiterin: Eva Scheel(-Huber)\nEmail-Adresse: eva.scheel-huber(at)uni-koeln(dot)de\nDie Quantitative Linguistik beschäftigt sich mit einer Vielzahl von Fragen, die für die Entwicklung und das Testen von linguistischen Theorien notwendig sind. Anhand quantitativen Methoden können wir zum Beispiel untersuchen, welche sprachlichen Eigenschaften unter der Berücksichtigung von phylogenetischen und arealen Faktoren global bevorzugt sind. Ebenso geben uns empirische Methoden einen Einblick in den Sprachgebrauch und erlauben uns zu erforschen, wann und wie gewisse Sprachstrukturen verwendet werden.\nDer Schwerpunkt dieses Seminars liegt auf statistischen Methoden, die wesentlich für das Testen von Hypothesen und die Beschreibung und Analyse von Daten sind. Wir benutzen R und behandeln die Aufbereitung und Management von Daten, deskriptive Statistik, inferentielle Statistik sowie unterschiedliche Lineare Modelle.\nDas Seminar dient als Einführung und somit sind keine Vorkenntnisse erforderlich. Auch Studierende, die einen gewissen Respekt vor Mathematik und Programmieren haben, werden ermutigt teilzunehmen. Studierende sollen lediglich eine Bereitschaft, sich mit diesen Thematiken vertraut zu machen, mitbringen. Da jede Woche auf der vorherigen aufbaut, ist die wöchentliche Teilnahme und die Bearbeitung der Hausaufgaben entscheidend. Ebenso brauchen Studierende einen Laptop (ein Tablet ist nicht geeignet).\n\n\nSemesterplan\n\n\n\nSitzung\nDatum\nThema\nLektüre\nAufgaben\n\n\n\n\n1\n14.10.2026\nEinführung\n\n-\n\n\n2\n21.10.2026\nÜbersicht zu R\nKapitel 1 in Winter (2020); “CleanItUp” by RLadies Sydney; Abschnitte 1-3 in Douglas et al. (2026)\nAB 0\n\n\n3\n28.10.2026\nKEINE SITZUNG\n\n\n\n\n4\n04.11.2026\nDeskriptive Statistik I\nKapitel 3 in Levshina (2015)\nAB 1\n\n\n5\n11.11.2026\nDeskriptive Statistik II (ONLINE)\nKapitel 3 in Levshina (2015)\nAB 2\n\n\n6\n18.11.2026\nLineare Regression\nKapitel 4 in Winter (2020)\nAB 3\n\n\n7\n25.11.2026\nMultiple Lineare Regression, Projektarbeit\nKapitel 6, (7) in Winter (2020)\nAB 4\n\n\n8\n02.12.2026\nKodierung kategorialer Daten, Interaktionen, Modulprüfung (Hausarbeit)\nKapitel 8 in Winter (2020)\nAB 5: Auswählen des Datensatzes für Projektarbeit\n\n\n9\n09.12.2026\nLogistische Regression\nKapitel 12 in Winter (2020)\nAB 6\n\n\n10\n16.12.2026\nRückblick, Fragen und Projektarbeit\n\nAB 7\n\n\n11\n13.01.2027\nGemischte Modelle\nKapitel 9 in Winter (2020)\nAB 8\n\n\n12\n20.01.2027\nInferentielle Statistik\nKapitel 10 in Winter (2020)\nAB 9\n\n\n13\n27.01.2027\nInferentielle Statistik\nKapitel 11 in Winter (2020)\nAB 10\n\n\n14\n03.02.2027\nAusblick\n\n\n\n\n\nIm Verlauf des Semesters werden sich die Inhalte der einzelnen Sitzungen möglicherweise noch ändern.\nFolien im PDF-Format und die Arbeitsblätter sind hier zugänglich.\n\n\nLektüre\n\nHow to do Linguistics with R (Levshina 2015)\nStatistics for Linguists: An Introduction Using R (Winter 2020)\nR for Data Science 2nd edition(Wickham et al. 2023)]\nhttps://intro2r.com/ (Douglas et al. 2026)\n\n\n\n\n\n\n\n\n\nReferenzen\n\nDouglas, Alex, Deon Roos, Francesca Mancini, Ana Couto, and David Lusseau. 2026. An Introduction to r. Unpublished online resources. https://intro2r.com/.\n\n\nLevshina, Natalia. 2015. How to Do Linguistics with r. John Benjamins Publishing Company.\n\n\nWickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. R for Data Science (2e): Import, Tidy, Transform, Visualize and Model Data. O’Reilly.\n\n\nWinter, Bodo. 2020. Statistics for Linguists: An Introduction Using r. New York; London: Routledge."
+  },
+  {
+    "objectID": "Notizen.html",
+    "href": "Notizen.html",
+    "title": "Notizen",
+    "section": "",
+    "text": "R: learning by doing"
+  },
+  {
+    "objectID": "Notizen.html#einführung",
+    "href": "Notizen.html#einführung",
+    "title": "Notizen",
+    "section": "Einführung:",
+    "text": "Einführung:\n\nBenutzung von KI\nWieso Quantitative Linguistik?\nWieso Statistik?\nErwartungen\nKursübersicht: Seminarplan und Leistungsnachweise\nAM1: Hausarbeit = Pflicht"
+  },
+  {
+    "objectID": "Notizen.html#sitzung-2-übersicht-zu-r",
+    "href": "Notizen.html#sitzung-2-übersicht-zu-r",
+    "title": "Notizen",
+    "section": "Sitzung 2: Übersicht zu R",
+    "text": "Sitzung 2: Übersicht zu R\n\nProjektmanagement\nbase R\ntidyverse\nnumeric, integer, double\nlogical\ncharacter\n\nhttps://www.oer.psy.lmu.de/R_Tutorial/Teil1.html#arbeiten-mit-daten https://soilr.github.io/doku/objekte-und-funktionen.html"
+  },
+  {
+    "objectID": "Notizen.html#sitzung-3-übersicht-zu-r",
+    "href": "Notizen.html#sitzung-3-übersicht-zu-r",
+    "title": "Notizen",
+    "section": "Sitzung 3: Übersicht zu R",
+    "text": "Sitzung 3: Übersicht zu R"
+  },
+  {
+    "objectID": "Sitzung_8.html#übersicht",
+    "href": "Sitzung_8.html#übersicht",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht\n\nRückblick & Arbeitsblatt 6\nLogistische Regression"
+  },
+  {
+    "objectID": "Sitzung_8.html#rückblick",
+    "href": "Sitzung_8.html#rückblick",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Rückblick",
+    "text": "Rückblick\n\nkategoriale Prädiktorvariablen\nInteraktionen"
+  },
+  {
+    "objectID": "Sitzung_8.html#rückblick-1",
+    "href": "Sitzung_8.html#rückblick-1",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Rückblick",
+    "text": "Rückblick\nkategoriale Prädiktorvariablen\nKodieren von kategorialen Prädiktorvariablen mit Zahlen: contrast coding\n\nTreatment coding\nSum coding"
+  },
+  {
+    "objectID": "Sitzung_8.html#rückblick-2",
+    "href": "Sitzung_8.html#rückblick-2",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Rückblick",
+    "text": "Rückblick\nkategoriale Prädiktorvariablen\nTreatment coding\nein Referenzlevel (Intercept) mit dem die anderen “Levels” der Variabel verglichen werden\n\ndata_gibson &lt;- read.csv('datasets/grodnergibson05data.txt', sep=' ')\ncontrasts(as.factor(data_gibson$condition))\n\n        subjgap\nobjgap        0\nsubjgap       1\n\n\n\nm.gibson &lt;- lm(rawRT ~ 1 + condition, data = data_gibson)\ntidy(m.gibson) |&gt; select(term,estimate)\n\n# A tibble: 2 × 2\n  term             estimate\n  &lt;chr&gt;               &lt;dbl&gt;\n1 (Intercept)          471.\n2 conditionsubjgap    -102.\n\n\nfalls die Prädiktorvariable mehr als zwei Levels hat, werden im Modell mehr Koeffizienten angepasst (siehe Folien 23-26 in Sitzung 7)"
+  },
+  {
+    "objectID": "Sitzung_8.html#rückblick-3",
+    "href": "Sitzung_8.html#rückblick-3",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Rückblick",
+    "text": "Rückblick\nInteraktionen\n\nwenn der Einfluss eines Prädiktors auf die Antwortvariable von einem anderen Prädiktor abhängt\n\n\\(y = b_{0} + b_{1}x_{1} + b_{2}x_{2} + b_{3}(x_{1} \\times x_{2}) +  e\\)\n→ zusätzlicher Koeffizient, der den Einfluss der Interaktion zweier Variablen beschreibt"
+  },
+  {
+    "objectID": "Sitzung_8.html#aufgabenblatt-6",
+    "href": "Sitzung_8.html#aufgabenblatt-6",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Aufgabenblatt 6",
+    "text": "Aufgabenblatt 6"
+  },
+  {
+    "objectID": "Sitzung_8.html#generalisierte-lineare-modelle",
+    "href": "Sitzung_8.html#generalisierte-lineare-modelle",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Generalisierte lineare Modelle",
+    "text": "Generalisierte lineare Modelle\n\nbisher haben wir uns mit numerischen, kontinuierlichen Antwortvariablen, die von einer Normalverteilung erzeugt wurden, auseinandergesetzt.\n\n\\(y \\sim \\beta_{0} + \\beta{1} * x\\) , wobei \\(y \\sim Normal(\\mu, \\sigma)\\)\n\ngeneralisierte lineare Modelle (generalised linear models (GLM)): Verallgemeinerung des linearen Regressionsmodells, die es erlaubt Variablen, die von einer anderen Verteilung erzeugt wurden, zu modellieren.\nin diesem Kurs beschäftigen wir uns mit kategorialen, binären Variablen im Kontext einer Binomialverteilung\nWir modellieren die Variablen mit einer logistischen Regression"
+  },
+  {
+    "objectID": "Sitzung_8.html#generalisierte-lineare-modelle-1",
+    "href": "Sitzung_8.html#generalisierte-lineare-modelle-1",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Generalisierte lineare Modelle",
+    "text": "Generalisierte lineare Modelle\nkategoriale, binäre Variablen\n\nWir modellieren die als Wahrscheinlichkeit: Wie wahrscheinlich ist es, dass 1 eintritt?"
+  },
+  {
+    "objectID": "Sitzung_8.html#generalisierte-lineare-modelle-2",
+    "href": "Sitzung_8.html#generalisierte-lineare-modelle-2",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Generalisierte lineare Modelle",
+    "text": "Generalisierte lineare Modelle\nWahrscheinlichkeiten sind auch numerisch: Wieso können wir nicht einfach lineare Regressionen verwenden?"
+  },
+  {
+    "objectID": "Sitzung_8.html#logistische-regression-2",
+    "href": "Sitzung_8.html#logistische-regression-2",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Logistische Regression",
+    "text": "Logistische Regression\nBeispiel: Dativalternation\nWelche Aspekte bedingen die folgende Alternation?\n\ndouble object construction Who gave you that wonderful watch?\nprepositional dative construction: Who gave that wonderful watch to you?\n\nBresnan et al. (2007)"
+  },
+  {
+    "objectID": "Sitzung_8.html#logistische-regression-3",
+    "href": "Sitzung_8.html#logistische-regression-3",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Logistische Regression",
+    "text": "Logistische Regression\nBeispiel: Dativalternation\nZum Beispiel: Beeinflusst die Belebtheit des Rezipienten, welche Struktur man benutzt?\n\n\n\ncolnames(dative)\n\n [1] \"Speaker\"                \"Modality\"               \"Verb\"                  \n [4] \"SemanticClass\"          \"LengthOfRecipient\"      \"AnimacyOfRec\"          \n [7] \"DefinOfRec\"             \"PronomOfRec\"            \"LengthOfTheme\"         \n[10] \"AnimacyOfTheme\"         \"DefinOfTheme\"           \"PronomOfTheme\"         \n[13] \"RealizationOfRecipient\" \"AccessOfRec\"            \"AccessOfTheme\"         \n\n\n\n\ntable(dative$RealizationOfRecipient, \n  dative$AnimacyOfRec)\n\n    \n     animate inanimate\n  NP    2299       115\n  PP     725       124\n\n\n\ndouble object construction: Rezipient = NP\nprepositional dative construction: Rezipient = PP\n\n\nBresnan et al. (2007)"
+  },
+  {
+    "objectID": "Sitzung_8.html#lernziele",
+    "href": "Sitzung_8.html#lernziele",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lernziele",
+    "text": "Lernziele\n\nverstehen, wieso man Werte aus einer Binomialverteilung nicht mit einer linearen Regression modellieren kann.\nverstehen, was eine Kopplungsfunktion ist und was die logit Funktion mit Wahrscheinlichkeiten macht\nden Modelloutput (die Koeffizienten) verstehen und wissen, wie man Logits in Wahrscheinlichkeiten umrechnet"
+  },
+  {
+    "objectID": "Sitzung_8.html#nächstes-mal",
+    "href": "Sitzung_8.html#nächstes-mal",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Nächstes Mal",
+    "text": "Nächstes Mal\n\nRückblick + Fragen klären\nArbeiten an der Projektarbeit\nauf nächstes Mal: Paper lesen, Datensatz runterladen und sich mit Variablen vertraut machen\nArbeitsblatt 7 (nächste Folie)"
+  },
+  {
+    "objectID": "Sitzung_8.html#arbeitsblätter",
+    "href": "Sitzung_8.html#arbeitsblätter",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Arbeitsblätter",
+    "text": "Arbeitsblätter\n\nArbeitsblatt 7: freiwillig und eine Möglichkeit aufzuholen\n\nbei Nichtabgabe: keine “Minuspunkte”, bei Abgabe: Anzahl verpasster Abgaben - 1\n\n\nDas heißt:\n\nbis jetzt: 6 Aufgabenblätter\nAufgabeblatt 7: freiwillig\nAufgabenblätter 8,9 & 10 nach den Weihnachtsferien: obligatorisch und gehören zu den 9 Arbeitsblätter von denen ihr 2 nicht abgeben müsst"
+  },
+  {
+    "objectID": "Sitzung_8.html#references",
+    "href": "Sitzung_8.html#references",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "References",
+    "text": "References\n\n\n\n\nBresnan, J., A. Cueni, T. Nikitina, and R. H. Baayen. 2007. Predicting the Dative Alternation. Edited by Kraemer I. & J. Zwarts Bouma G. Amsterdam: Royal Netherlands Academy of Science.\n\n\nWinter, Bodo. 2020. Statistics for Linguists: An Introduction Using r. New York; London: Routledge."
+  },
+  {
+    "objectID": "Sitzung_5.html#übersicht",
+    "href": "Sitzung_5.html#übersicht",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht\n\nRückblick und Aufgabenblatt 3\nLineare Regression"
+  },
+  {
+    "objectID": "Sitzung_5.html#rückblick",
+    "href": "Sitzung_5.html#rückblick",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Rückblick",
+    "text": "Rückblick\nNormalisierungsmaße\nz-Werte (1.1 im AB3)\n\nlibrary(tidyverse)\nlibrary(patchwork)\nlibrary(lme4)\nrts &lt;- read.csv('datasets/ELP_length_frequency.csv', sep=',')\nmean_rt &lt;- mean(rts$RT)\nsd_rt &lt;- sd(rts$RT)\nrts &lt;- rts |&gt;\n    mutate(z_score = (RT - mean_rt)/sd_rt)"
+  },
+  {
+    "objectID": "Sitzung_5.html#von-univariater-zu-multivariater-statistik",
+    "href": "Sitzung_5.html#von-univariater-zu-multivariater-statistik",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Von Univariater zu multivariater Statistik",
+    "text": "Von Univariater zu multivariater Statistik\n\nUnivariat: Was ist die allgemeine Reaktionszeit beim Erkennen Wörter von englischsprechenden Personen?\nMultivariat: Wie beeinflusst die Worthäufigkeit die Reaktionszeit beim Erkennen von Wörtern?\n\n\nvon The English Lexicon Project (Balota et al. 2007)"
+  },
+  {
+    "objectID": "Sitzung_5.html#regression",
+    "href": "Sitzung_5.html#regression",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Regression",
+    "text": "Regression\n\nZiel der Regressionsanalyse ist die Beziehung zwischen einer Antwortvariable (response variable) und einer Prädiktorvariable (predictor variable) zu modellieren\n“regressing y on x” oder “modeling y as a function of x” (Winter 2020: 69)\n\n\n(S. 70 Winter 2020)Was für mögliche Antwort- und Prädiktorvariablen in gewissen linguistischen Fragestellungen kommen euch in den Sinn?"
+  },
+  {
+    "objectID": "Sitzung_5.html#lineare-regression-2",
+    "href": "Sitzung_5.html#lineare-regression-2",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lineare Regression",
+    "text": "Lineare Regression\nWie unterscheiden sich jeweils die roten und türkisen Linien?"
+  },
+  {
+    "objectID": "Sitzung_5.html#lineare-regression-3",
+    "href": "Sitzung_5.html#lineare-regression-3",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lineare Regression",
+    "text": "Lineare Regression\nWie unterscheiden sich jeweils die roten und türkisen Linien?\n\nlinks: gleicher \\(y\\)-Achsenabschnitt (Intercept), andere Steigung (slope)\nrechts: anderer \\(y\\)-Achsenabschnitt (Intercept), gleiche Steigung (slope)"
+  },
+  {
+    "objectID": "Sitzung_5.html#lineare-regression-4",
+    "href": "Sitzung_5.html#lineare-regression-4",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lineare Regression",
+    "text": "Lineare Regression\nDie beiden Parameter/Koeffizienten, die ein Lineares Regressionsmodell definieren:\n\ny-Achsenabschnitt (intercept): der Punkt, an dem die Linie die y-Achse schneidet\nSteigung (slope) \\(b_{1}  = \\frac{\\Delta y}{\\Delta x}\\)"
+  },
+  {
+    "objectID": "Sitzung_5.html#lernziele",
+    "href": "Sitzung_5.html#lernziele",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lernziele",
+    "text": "Lernziele\n\ndie Koeffizienten, \\(y\\)-Achsenabschnitt (intercept) und Steigung (slope), einer Linearen Regression kennen und wissen, was sie bedeuten\nwissen, wie man anhand eines angepassten Regressionsmodell, Voraussagen über neue Werte machen kann\nwissen, was Residuen (resdiuals) sind und wie man sie berechnet\nwissen, wie man anhand der Residuen die Summe der Abweichungsquadrate (sum of squared errors (SSE)) berechnet\ndas Bestimmtheitsmaß (\\(R^2\\)) kennen, wissen wie es berechnet wird und was es bedeutet"
+  },
+  {
+    "objectID": "Sitzung_5.html#nächstes-mal",
+    "href": "Sitzung_5.html#nächstes-mal",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Nächstes Mal",
+    "text": "Nächstes Mal\n\nArbeitsblatt 4\nMultiple Lineare Regression (und Interaktionen)\nProjektarbeit"
+  },
+  {
+    "objectID": "Sitzung_5.html#referenzen",
+    "href": "Sitzung_5.html#referenzen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Referenzen",
+    "text": "Referenzen\n\n\n\n\nBalota, David A, Melvin J Yap, Keith A Hutchison, et al. 2007. “The English Lexicon Project.” Behavior Research Methods 39 (3): 445–59.\n\n\nMesserli, Franz H. 2012. “Chocolate Consumption, Cognitive Function, and Nobel Laureates.” The New England Journal of Medicine 367 (16): 1562–64. https://doi.org/DOI: 10.1056/NEJMon1211064.\n\n\nWinter, Bodo. 2020. Statistics for Linguists: An Introduction Using r. New York; London: Routledge."
+  },
+  {
+    "objectID": "Sitzung_1.html#übersicht",
+    "href": "Sitzung_1.html#übersicht",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht\n\nVorstellungsrunde\nInformationen zum Kurs\nkurze Einführung ins Thema"
+  },
+  {
+    "objectID": "Sitzung_1.html#vorstellungsrunde",
+    "href": "Sitzung_1.html#vorstellungsrunde",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Vorstellungsrunde",
+    "text": "Vorstellungsrunde\n\nName (bzw. wie Du angesprochen werden willst)\nErfahrung mit Progammieren und Quantitativer Linguistik\nWas ihr euch vom Kurs erhofft"
+  },
+  {
+    "objectID": "Sitzung_1.html#allgemeine-informationen",
+    "href": "Sitzung_1.html#allgemeine-informationen",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Allgemeine Informationen",
+    "text": "Allgemeine Informationen\n\nMittwoch, 14:00-15:30, Seminarraum links\nKeine Sprechstunde, kontaktieren Sie mich per Email\nFolien und Seminar auf Deutsch, Lektüre vorwiegend auf Englisch\nSeminar im AM1/SM1:\n\nKontaktzeit: 30/30h\nSelbststudium: 90/60h\n\nnimmt euren Laptop zu jeder Sitzung mit"
+  },
+  {
+    "objectID": "Sitzung_1.html#organisatorisches",
+    "href": "Sitzung_1.html#organisatorisches",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Organisatorisches",
+    "text": "Organisatorisches\n\n\nWir verwenden in diesem Kurs kein Illias\nE-Mail-Liste\nSemesterplan, Folien und Arbeitsblätter auf einer öffentlichen Webseite:\n\nIhre Namen & Daten werden auf der Seite nie erwähnt"
+  },
+  {
+    "objectID": "Sitzung_1.html#lektüre",
+    "href": "Sitzung_1.html#lektüre",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Lektüre",
+    "text": "Lektüre\n\nHow to do Linguistics with R (Levshina 2015)\nStatistics for Linguists: An Introduction Using R (Winter 2020)\n\nbeide Bücher sind als Ebook über die Uni-Bib abrufbar"
+  },
+  {
+    "objectID": "Sitzung_1.html#leistungsnachweise",
+    "href": "Sitzung_1.html#leistungsnachweise",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Leistungsnachweise",
+    "text": "Leistungsnachweise\n1) wöchentliche Hausaufgaben\n\nalleine oder zu zweit\nspätestens bis 24:00 nach der Sitzung verfügbar\nAbgabe: Dienstag vor der jeweiligen Sitzung bis 24:00\n8/10 sind für die aktive Teilnahme obligatorisch\nVorstellen/Besprechen der eigenen Lösung: zweimal während dem Semester (zufällig)\nindividuelles Feedback auf Anfrage"
+  },
+  {
+    "objectID": "Sitzung_1.html#was-ich-von-euch-erwarte",
+    "href": "Sitzung_1.html#was-ich-von-euch-erwarte",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Was ich von euch erwarte",
+    "text": "Was ich von euch erwarte\nAllgemein\n\nrespektvollen Umgang, es ist mir wichtig, dass sich alle wohl fühlen\nUnterschiede und Diversität werden als Gewinn und nicht als Nachteil betrachtet\nFragen sind wertvoll (d.h. es gibt keine dummen Fragen)\nRückmeldungen, Ideen und Anregungen eurerseits sind erwünscht"
+  },
+  {
+    "objectID": "Sitzung_1.html#was-ich-von-euch-erwarte-1",
+    "href": "Sitzung_1.html#was-ich-von-euch-erwarte-1",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Was ich von euch erwarte",
+    "text": "Was ich von euch erwarte\nFormeln zu lernen?\n\\[\nf(t) = \\frac{\\Gamma (\\frac{\\nu + 1}{2})}{\\sqrt{\\nu}\\Gamma(\\frac{\\nu}{2})}(1+\\frac{t^2}{\\nu})^{-(\\nu + 1 )/2}\n\\]"
+  },
+  {
+    "objectID": "Sitzung_1.html#was-ich-von-ihnen-erwarte",
+    "href": "Sitzung_1.html#was-ich-von-ihnen-erwarte",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Was ich von Ihnen erwarte",
+    "text": "Was ich von Ihnen erwarte\nStatistik und R fallen nicht allen gleich leicht und das ist in Ordnung !!!\n\nnicht entmutigen lassen und fragen, üben, fragen, üben!\n\n→ Hausaufgaben machen\n\nDie einzelnen Sitzungen bauen stark aufeinander auf. D.h. Nacharbeiten von verpassten Sitzungen ist notwendig.\nEbenso: Falls ihr eine Sitzung verpasst, informiert euch bei euren Kommiliton:innen, nicht alle Informationen können auf den Folien gefunden werden"
+  },
+  {
+    "objectID": "Sitzung_1.html#was-ich-von-ihnen-erwarte-1",
+    "href": "Sitzung_1.html#was-ich-von-ihnen-erwarte-1",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Was ich von Ihnen erwarte",
+    "text": "Was ich von Ihnen erwarte\nLust und Motivation zum Lernen (und möglicherweise Frustrationstoleranz)"
+  },
+  {
+    "objectID": "Sitzung_1.html#was-ich-von-ihnen-erwarte-2",
+    "href": "Sitzung_1.html#was-ich-von-ihnen-erwarte-2",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Was ich von Ihnen erwarte",
+    "text": "Was ich von Ihnen erwarte\nLust und Motivation zum Lernen (und möglicherweise Frustrationstoleranz)\n→ keine Verwendung von Generativen KI Chatbots (e.g. ChatGPT)"
+  },
+  {
+    "objectID": "Sitzung_1.html#generative-ki-chatbots",
+    "href": "Sitzung_1.html#generative-ki-chatbots",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Generative KI Chatbots",
+    "text": "Generative KI Chatbots\nLernen\n\n\nGrundschulkinder lernen zuerst ohne Rechner, um später nachvollziehen zu können, was ein Rechner macht\nwichtiger Unterschied zum Rechner: GenKI chatbots sind probabilistisch und nicht deterministisch"
+  },
+  {
+    "objectID": "Sitzung_1.html#was-erwartet-ihr",
+    "href": "Sitzung_1.html#was-erwartet-ihr",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Was erwartet ihr?",
+    "text": "Was erwartet ihr?\nGibt es weitere Punkte eurerseits?"
+  },
+  {
+    "objectID": "Sitzung_1.html#quantitative-linguistik",
+    "href": "Sitzung_1.html#quantitative-linguistik",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Quantitative Linguistik",
+    "text": "Quantitative Linguistik\n\nWieso untersuchen wir linguistische Phänomene quantitativ?\nWas ist der Unterschied zwischen Theorie und Empirie?\nWas für unterschiedliche quantiative Daten gibt es?"
+  },
+  {
+    "objectID": "Sitzung_1.html#statistik",
+    "href": "Sitzung_1.html#statistik",
+    "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Statistik",
+    "text": "Statistik\n\nnumerisches Erfassen von einem (linguistischen) Phänonem -&gt; Modell\nVorhersagen treffen über mögliche Ereignisse, die wir noch nicht beobachtet haben\nHypothesen testen"
+  }
+]
