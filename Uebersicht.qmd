@@ -1,0 +1,27 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Übersicht"
+author: "Eva Scheel"
+format:
+  pdf:
+    toc: false
+    number-sections: true
+    colorlinks: true
+bibliography: ../references.bib
+---
+
+
+##
+
+
+
+
+
+
+
+
+
+
+
+
+## Quellenangaben
