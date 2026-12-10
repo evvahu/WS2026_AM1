@@ -7,11 +7,10 @@ format:
     toc: false
     number-sections: true
     colorlinks: true
-bibliography: ../references.bib
+bibliography: references.bib
 ---
 
-
-##
+hallo
 
 
 
