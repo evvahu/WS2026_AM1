@@ -1,0 +1,32 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Projektarbeit: @barth2026"
+author: "Eva Scheel"
+format:
+  pdf:
+    toc: false
+    number-sections: true
+    colorlinks: true
+bibliography: ../references.bib
+---
+
+
+
+## Word choice is coupled with grammar: The case of kinship [@barth2026]
+
+### Variablen
+
+**Antwortvariable**: alle lexikalische Nominalphrase mit einem menschlichen Referenten wurden als *kin* or *non-kin* annotiert (binäre, kategoriale Variable)
+
+**Prädiktorvariablen**:
+
+-  Strukturell: *kintax*: "obligatory morphosyntactic encoding that is present when expressing kinship terms" [@barth2026SI]
+    - kodiert ob eine *Kintax*-Kategorie (insgesamt fünf Kategorien) in der Sprache exisiert oder nicht. 
+    - Skala von 0-5
+- Lexikalisch: *sibling term complexity*, Annäherung an die Komplexität des *Kinship*-Systems einer Sprache anhand von Begriffen für Geschwister
+    - Skala von 2-6
+- *topicality*: Szenenkontext, in der der Referent genannt wird. 
+- *discourse*: Diskurskontext, narrativ oder interaktiv (*conversational*)
+
+Es gibt mehrere mögliche **Zufallsvariablen**
+

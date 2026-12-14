@@ -1,0 +1,92 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Sitzung 9: Rückblick und Projektarbeiten"
+date: "16. December 2026"
+author: "Eva Scheel"
+institute: eva.scheel-huber@uni-koeln.de
+date-format: "DD. MM. YYYY"
+format:
+  revealjs: 
+    slide-number: true
+    theme: slides_theme.scss
+    error: true
+editor: source
+bibliography: references.bib
+---
+
+## Heute
+
+- Rückblick über bisher behandelte Inhalte
+- Projektarbeit
+
+
+
+--------------------
+
+
+
+![](images/pfeil_klein.png)
+
+
+::: {.notes}
+- nur eine erste Einführung
+- es ist i.O.: nicht alles verstehen
+- v.a. Grundzüge verstehen, Papers besser verstehen und auf eine Grundlage zurückgreifen können wenn man selber Projekte durchführt 
+- Übung hilft
+- innerhalb kürzester Zeit in neue Daten reindenken, wird einfach wenn man sich länger mit einem Datensatz befasst
+:::
+
+
+----------------------
+
+### Beispiele
+
+**konzeptuelles Verständnis**
+
+::: incremental
+- Wie unterscheiden sich der Median und das arithmetische Mittel? 
+- Was sagt die Standardabweichung über die Verteilung meiner Daten aus?
+- Was ist eine Antwortvariable? Und was ist eine Prädiktorvariable? 
+- Worauf muss ich beim Interpretieren einer linearen Regression achten, wenn ich kategorische oder numerische, zentrierte oder nicht zentrierte Prädiktoren habe oder eine Interaktionen oder keine Interaktionen zwischen meinen Prädiktoren habe?
+- Was zeigt uns das Bestimmtheitsmaß?
+- Was sind Residuen?
+:::
+
+----------------------
+
+### Beispiele
+
+**mathematisches Verständnis**
+
+::: incremental
+- Wie rechnet man anhand der Koeffizienten die vorhergesagten Werte unbeobachteter Datenpunkte aus?
+- Wie sieht die mathematische Formel des angepassten Modells aus?
+- Wie rechnet man die Standardabweichung aus?
+- Wie berechnet man Residuen und die Summe der Abweichungsquadrate?
+:::
+
+----------------------
+
+## Übersichtsdokument
+
+
+
+
+
+
+### Eine hilfreiche Funktion
+
+```{r}
+
+# predict()
+
+```
+
+
+
+## Nächstes Mal
+
+- Aufgabenblatt 8: individuelles Feedback
+- Gemischte Modelle
+
+## Quellenangaben

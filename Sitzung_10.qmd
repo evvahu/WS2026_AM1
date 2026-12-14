@@ -1,0 +1,24 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Sitzung 10: Rückblick und Projektarbeiten"
+date: "13. Januar 2026"
+author: "Eva Scheel"
+institute: eva.scheel-huber@uni-koeln.de
+date-format: "DD. MM. YYYY"
+format:
+  revealjs: 
+    slide-number: true
+    theme: slides_theme.scss
+    error: true
+editor: source
+bibliography: references.bib
+---
+
+
+## Übersicht
+
+1. Gemischte Modelle
+2. (Inferentielle Statistik: p-Werte)
+
+
+## Bei

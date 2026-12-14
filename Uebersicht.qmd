@@ -4,22 +4,176 @@ subtitle: "Übersicht"
 author: "Eva Scheel"
 format:
   pdf:
+    include-in-header:
+      text: |
+        \usepackage{xcolor}
+        \usepackage{multirow}
+        \usepackage{booktabs}
     toc: false
+    papersize: a4
+    geometry:
+      - top=2.5cm
+      - bottom=2.5cm
+      - left=3cm
+      - right=3cm
     number-sections: true
-    colorlinks: true
+    documentclass: article
+    mainfont: "Helvetica"
+    
 bibliography: references.bib
 ---
 
-hallo
 
 
+# Verständnisebenen
+
+1. **Konzeptuelles Verständnis**
+  - Beispiele: 
+    - Wie unterscheiden sich der Median und das arithmetische Mittel? 
+    - Was sagt die Standardabweichung über die Verteilung meiner Daten aus?
+    - Was ist eine Antwortvariable und was eine Prädiktorvariable? 
+    - Worauf muss ich beim Interpretieren einer linearen Regression achten, wenn ich kategorische oder numerische, zentrierte oder nicht zentrierte Prädiktoren habe oder eine Interaktionen oder keine Interaktionen zwischen meinen Prädiktoren habe?
+    - Was bedeutet das Bestimmtheitsmaß?
+    - Was sind Residuen?
+
+2. **mathematisches Verständnis**
+  - Beispiele:
+    - Wie rechnet man anhand der Koeffizienten die vorhergesagten Werte unbeobachteter Datenpunkte aus?
+    - Wie sieht die mathematische Formel des angepassten Modells aus?
+    - Wie rechnet man die Standardabweichung aus?
+    - Wie berechnet man Residuen und die Summe der Abweichungsquadrate?
 
 
+**Anwendung in R:**
+
+1. Wie wandle ich Daten in ein passendes Format um?
+2. Wie kann ich das arithmetische Mittel einer Stichprobe berechnen?
+3. Wie passe ich ein lineares Regressionsmodell an?
+4. Wie passe ich ein logistisches Regressionsmodell an?
+5. Wie erhalte ich die Koeffizienten eines Modells? 
+6. ...
 
 
+# Inhalte
+
+Beispielsfragen, die man sich zu den Punkten jeweils stellen kann, sind in \textcolor[HTML]{CEAAE3}{lila}. 
+
+## Grundlagen
+
+- Maße der zentralen Tendenz \textcolor[HTML]{CEAAE3}{Wie unterscheiden sie sich? Für welche Arten von Variablen und Verteilungen werden sie verwendet?}
+  - arithmetisches Mittel
+  - Median
+  - Modus 
+- Streuungsmaße  
+  - Standardabweichung \textcolor[HTML]{CEAAE3}{Was bedeutet die Standardabweichung?}
+- Verteilungen:
+  - empirisch beobachtete Verteilung
+  - theoretische Verteilung 
+- Wahrscheinlichkeitsverteilungen
+  - Normalverteilung \textcolor[HTML]{CEAAE3}{}
+    - Eigenschaften der Verteilung (Parameter): Mittelwert (*mean*) $\mu$ und Standardabweichung (*standard deviation*) $\sigma$
+    - 95% Konfidenzintervall und 1,96-Regel
+  - Binomialverteilung \textcolor[HTML]{CEAAE3}{}
+    - Parameter: $p$
+    - Bernoulliverteilung als Sonderfall der Binomialverteilung \textcolor[HTML]{CEAAE3}{}
+- Normalisierungsmaße
+  - z-Werte \textcolor[HTML]{CEAAE3}{Was sind z-Werte genau und was ist ein guter Anwendungsfall?}
+  - zentrierte Prädiktorvariablen
+  - Logarithmus \textcolor[HTML]{CEAAE3}{Wie verändert der Logarithmus unsere Daten?}
+- Stichprobe, Population \textcolor[HTML]{CEAAE3}{Was ist der Unterschied?}
+- Korrelation vs. Kausalität \textcolor[HTML]{CEAAE3}{Was ist der Unterschied?}
+
+### Bonus
+
+- Boxplots und Interquartilsabstand
+- Q-Q-Plots
+- Standardnormalverteilung
+- kumulierte Wahrscheinlichkeitsfunktion
+- Wahrscheinlichkeiten und Intervalle mit `pnorm` und `qnorm` berechnen
+
+## Regressionsmodelle
+
+- Antwortvariable (=abhängige Variable)
+- Prädiktorvariable (=unabhängige Variable)
+
+### Lineare Regression
+
+- Koeffizienten:
+  - y-Achsenabschnitt
+  - Steigung
+- Modellformel: $y = b_{0} + b_{1} * x + e$
+- leeres Modell: $y = b_{0}$
+- Residuen
+- Bestimmtheitsmaß ($R^{2}$)
+- multiple lineare Regression
+  - $y = b_{0} + b_{1} * x + b_{2} * x_{2} + ... b_{n} * x_{n} + e$
+  - Koeffizienten
+  - Auswirkung auf die Bedeutung des y-Achsenabschnitts
+- kategoriale Variablen:
+  - *contrast coding*
+  - *sum coding*
+- Modellanforderungen:
+  - Kollinearität
+  - Homoskedaszitität
+  - Normalverteilung der Residuen
+- Interaktionen: \textcolor[HTML]{CEAAE3}{Wann ist es sinnvoll eine Interaktion einzufügen?}
+  - Modellformel: $y = b_{0} + b_{1} * x + b_{2}*x + b_{3}*(x_{1}*x_{2}) +e$
+
+### Logistische Regression
+
+- Generalisierte lineare Modelle und Kopplungsfunktion
+- Logitfunktion als Kopplungsfunktion für binomiale Variablen
+- *Log odds* (Logits)
+- Koeffizienten intepretieren
 
 
+### Bonus
 
+- Bestimmtheitsmaß ($R^{2}$) berechnen
+- Korrelationskoeffizienten, wie z.B. *Pearson's R*
+- *Log odds*-Funktion
+
+# Lernziele aus den Folien
+
+**Sitzung 3**:
+
+- mit zentralen Maßen der Tendenz (arithmetisches Mittel, Median, Modus) vertraut sein, wissen wie sie sich in unterschiedlichen Verteilungen verhalten und für welche Daten welches Maß angebracht ist.
+- mit Streuungsmaßen (insbesondere Standardabweichung und Interquartilsabstand) vertraut sein, sie interpretieren und berechnen zu können.
+- den Unterschied zwischen theoretischen und empirisch beobachteten Verteilungen zu kennen
+
+**Sitzung 4**:
+
+- z-Werte und Logarithmus als Normalisierungsmaße kennen und wissen, in welchen Fällen man sie anwenden kann
+- wissen, wie man eine Stichprobe optisch auf Normalverteilung überprüfen kann
+- Eigenschaften, insbesondere die 68-95-99.7-Regel, einer Wahrscheinlichkeitsverteilung kennen
+wissen, wie man mit `pnorm` Wahrscheinlichkeiten von gewissen Bereichen in den Daten ausrechnen kann
+
+**Sitzung 5**:
+
+- die Koeffizienten, y-Achsenabschnitt (intercept) und Steigung (slope), einer Linearen Regression kennen und wissen, was sie bedeuten
+- wissen, wie man anhand eines angepassten Regressionsmodell, Voraussagen über neue Werte machen kann
+- wissen, was Residuen (resdiuals) sind und wie man sie berechnet
+- wissen, wie man anhand der Residuen die Summe der Abweichungsquadrate (sum of squared errors (SSE)) berechnet
+das Bestimmtheitsmaß (R2) kennen, wissen wie es berechnet wird und was es bedeutet
+
+**Sitzung 6**:
+
+- wissen, wie man Multiple Lineare Regressionen anpasst und wie die Koeffizienten zu interpretieren sind
+- wissen, was die Modellanforderungen Normalität und Homoskedastizität der Residuen bedeuten und wie man sie überprüft.
+- wissen, was Kollinearität bedeutet und die Auswirkungen davon auf die Interpretierbarkeit der Modelle kennen
+
+**Sitzung 7**:
+
+- wissen, wie man kategoriale Variablen als Prädiktoren in ein lineares Regressionsmodell einfügt
+- wissen, wie man die Koeffizienten von kategorialen Prädiktoren interpretiert
+- zwei Möglichkeiten von Contrast Coding kennen: Treatment coding und Sum coding
+- wissen, was Interaktionen sind, wie man sie modelliert und deren Koeffizienten interpretiert
+
+**Sitzung 8**:
+
+- verstehen, wieso man Werte aus einer Binomialverteilung nicht mit einer linearen Regression modellieren kann.
+- verstehen, was eine Kopplungsfunktion ist und was die Logit-Funktion mit Wahrscheinlichkeiten macht
+- den Modelloutput (die Koeffizienten) verstehen und wissen, wie man Logits in Wahrscheinlichkeiten umrechnet
 
 
 

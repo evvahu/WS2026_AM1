@@ -1,0 +1,130 @@
+---
+title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
+subtitle: "Projektarbeit: Everyday language input and production in 1,001 children from six continents [@bergelson2023]
+author: "Eva Scheel"
+format:
+  pdf:
+    toc: false
+    number-sections: true
+    colorlinks: true
+bibliography: ../references.bib
+---
+```{r}
+library(lme4)
+library(tidyverse)
+library(broom)
+library(car)
+```
+
+# Hintergrund zur Studie von @bergelson2023
+
+- (individuelle) Unterschiede in der Sprachentwicklung und deren Ursache
+- welche Faktoren beeinflussen die Sprachentwicklung und in welchem Ausmaß? 
+    - Alter
+    - sprachspezifische Risiken und Diagnosen
+    - sozioökonomischer Status (*SES*, Ausbildungsgrad der Mutter)
+    - Geschlecht
+    - Menge an Sprachinput
+    - Multilingualismus
+- Sprachentwicklung wird anhand Vokalisierungen von Kindern (*child linguistic vocalizations *CLV)*) von LENA-Klassifizierungen gemessen
+- Tonaufnahmen von 1001 2- bis 48 Monate alten Kindern aus 12 Ländern (unterschiedliche Kontexte: ländlich vs. städtisch, etc.)
+-  "big-data approach"
+- Analysen:
+    - Vorhersagen der Sprachproduktion von Kindern
+    - 
+
+## Variablen
+
+- **Antwortvariable**: *child linguistic vocalization rate (CVCr) * oder *adult vocalization count rate (AVCr)* (numerisch, kontinuierliche Variablen)
+- **Prädiktorvariablen**: 
+    - Alter
+    - *Socio-Economic Status (SES)*, normalisiert auf fünf *SES*-Levels (*ses.5* im Datensatz)
+    - *normative development* (binär)
+    - mono- oder bilingual (binär)
+    - *overlapping speech* (numerisch, kontinuierliche Variablen)
+    - Geschlecht (binär)
+
+Es gibt mehrere mögliche **Zufallsvariablen**
+
+
+# Daten einlesen
+
+
+```{r}
+#| echo: true
+
+dataset_bergelson <- read.csv('datasets/EL1000_for_reproduce_confwithNAs.csv', sep=',')
+
+colSums(is.na(dataset_bergelson ))
+# ses.5 contains NAs
+dataset_bergelson_nonas <- filter(dataset_bergelson, !is.na(ses.5))
+
+```
+
+## Data exploration
+
+- CVCr muss nicht weiter normalisiert werden, da die Autor:innen diese Variable bereits durch die Anzahl Aufnahmestunde normalisiert wurde
+
+```{r}
+
+overview <- data.frame(
+    nr_corpora = length(unique(dataset_bergelson_nonas$corpus)),
+    nr_children = length(unique(dataset_bergelson_nonas$corp_chi)),
+    mean_age = mean(dataset_bergelson_nonas$age),
+    median_age = median(dataset_bergelson_nonas$age),
+    sd = sd(dataset_bergelson_nonas$age)
+)
+
+
+dataset_bergelson_nonas |> 
+    ggplot(aes(x=CVCr)) + 
+    geom_histogram(alpha=0.8) + 
+    theme_bw()
+
+```
+
+```{r}
+dataset_bergelson |>
+    ggplot(aes(x=CVCr, y=age)) + 
+    geom_point() + 
+    geom_smooth(method = 'lm') + 
+    theme_bw()
+```
+
+# Modelle von der originalen Studie
+
+
+```{r}
+#| echo: true
+
+dataset_bergelson_nonas$CVCr <- as.numeric(dataset_bergelson_nonas$CVCr)
+dataset_bergelson_nonas$AVCr <- as.numeric(dataset_bergelson_nonas$AVCr)
+dataset_bergelson_nonas$overlapr <- as.numeric(dataset_bergelson_nonas$overlapr)
+dataset_bergelson_nonas$ses.5 <- relevel(factor(dataset_bergelson_nonas$ses.5),ref=3)
+
+dataset_bergelson_nonas$normative <- factor(dataset_bergelson_nonas$normative, levels = c('Y', 'N'))
+contrasts(dataset_bergelson_nonas$normative)
+
+dataset_bergelson_nonas$sex <- factor(dataset_bergelson_nonas$sex, levels = c('F', 'M'))
+contrasts(dataset_bergelson_nonas$sex)
+
+dataset_bergelson_nonas$monoling <- factor(dataset_bergelson_nonas$monoling, levels = c('N', 'Y'))
+contrasts(dataset_bergelson_nonas$monoling)
+
+model_avc <- lm(AVCr_s  ~ 
+   sex * ses.5 + overlapr_s +   normative*age_s +  monoling*age_s,
+  data = dataset_bergelson_nonas
+  )
+
+vif(model_avc)
+
+summary(model_cvc)
+
+model_cvc <- lm(CVCr_s  ~ 
+   sex * ses.5 + overlapr_s +   normative*age_s +  monoling*age_s,
+  data = dataset_bergelson_nonas
+  )
+vif(model_cvc)
+summary(model_cvc)
+
+```

@@ -698,5 +698,75 @@
     "title": "WS26/27 AM1/SM1: Quantitative Linguistik: Eine Einführung in die Statistik",
     "section": "Statistik",
     "text": "Statistik\n\nnumerisches Erfassen von einem (linguistischen) Phänonem -&gt; Modell\nVorhersagen treffen über mögliche Ereignisse, die wir noch nicht beobachtet haben\nHypothesen testen"
+  },
+  {
+    "objectID": "Uebersicht.html",
+    "href": "Uebersicht.html",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "",
+    "text": "Maße der zentralen Tendenz: Wie unterscheiden sie sich? Für welche Arten von Variablen und Verteilungen werden sie verwendet?\n\narithmetisches Mittel\nMedian\nModus\n\nStreuungsmaße\n\nStandardabweichung Was zeigt uns die Standardabweichung?\n\nVerteilungen: empirisch beobachtete Verteilung und theoretische Verteilungen Was ist der Unterschied?\nWahrscheinlichkeitsverteilungen\n\nNormalverteilung Wie variieren Normalverteilungen? Was sagen unterschiedliche Verteilungen über die Variabel aus?\n\nEigenschaften der Verteilung (Parameter): Mittelwert (mean) \\(\\mu\\) und Standardabweichung (standard deviation) \\(\\sigma\\)\n95% Konfidenzintervall und 1,96-Regel\n\nBinomialverteilung Was zeigt uns die Binomialverteilung?\n\neinziger Parameter: \\(p\\)\nBernoulliverteilung als Sonderfall der Binomialverteilung Was ist speziell an der Binomialverteilung?\n\n\nNormalisierungsmaße\n\nz-Werte Was sind z-Werte genau und was ist ein guter Anwendungsfall?\nzentrierte Prädiktorvariablen\nLogarithmus Wie verändert der Logarithmus unsere Daten?\n\nStichprobe, Population Was ist der Unterschied?\nKorrelation vs. Kausalität Was ist der Unterschied?\n\n\n\n\nBoxplots und Interquartilsabstand\nQ-Q-Plots\nStandardnormalverteilung\nkumulierte Wahrscheinlichkeitsfunktion\nWahrscheinlichkeiten und Intervalle mit pnorm und qnorm berechnen\n\n\n\n\n\n\nAntwortvariable (=abhängige Variable)\nPrädiktorvariable (=unabhängige Variable)\n\n\n\n\nKoeffizienten:\n\ny-Achsenabschnitt\nSteigung\n\nModellformel: \\(y = b_{0} + b_{1} \\times x + e\\)\nleeres Modell: \\(y = b_{0}\\)\nResiduen\nBestimmtheitsmaß (\\(R^{2}\\))\nmultiple lineare Regression\n\nKoeffizienten\nAuswirkung auf Bedeutung des y-Achsenabschnitts\n\nkategoriale Variablen:\n\ncontrast coding\nsum coding\n\nModellanforderungen:\n\nKollinearität\nHomoskedaszitität\nNormalverteilung der Residuen\n\nInteraktionen\n\n\n\n\n\nGeneralisierte lineare Modelle und Kopplungsfunktion\nLogitfunktion als Kopplungsfunktion für binomiale Variablen\nLog odds (Logits)\n\n\n\n\n\n\nBestimmtheitsmaß (\\(R^{2}\\)) berechnen\nKorrelationskoeffizienten, wie z.B. Pearson’s R\nLog odds-Funktion"
+  },
+  {
+    "objectID": "Uebersicht.html#grundlagen",
+    "href": "Uebersicht.html#grundlagen",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "",
+    "text": "Maße der zentralen Tendenz: Wie unterscheiden sie sich? Für welche Arten von Variablen und Verteilungen werden sie verwendet?\n\narithmetisches Mittel\nMedian\nModus\n\nStreuungsmaße\n\nStandardabweichung Was zeigt uns die Standardabweichung?\n\nVerteilungen: empirisch beobachtete Verteilung und theoretische Verteilungen Was ist der Unterschied?\nWahrscheinlichkeitsverteilungen\n\nNormalverteilung Wie variieren Normalverteilungen? Was sagen unterschiedliche Verteilungen über die Variabel aus?\n\nEigenschaften der Verteilung (Parameter): Mittelwert (mean) \\(\\mu\\) und Standardabweichung (standard deviation) \\(\\sigma\\)\n95% Konfidenzintervall und 1,96-Regel\n\nBinomialverteilung Was zeigt uns die Binomialverteilung?\n\neinziger Parameter: \\(p\\)\nBernoulliverteilung als Sonderfall der Binomialverteilung Was ist speziell an der Binomialverteilung?\n\n\nNormalisierungsmaße\n\nz-Werte Was sind z-Werte genau und was ist ein guter Anwendungsfall?\nzentrierte Prädiktorvariablen\nLogarithmus Wie verändert der Logarithmus unsere Daten?\n\nStichprobe, Population Was ist der Unterschied?\nKorrelation vs. Kausalität Was ist der Unterschied?\n\n\n\n\nBoxplots und Interquartilsabstand\nQ-Q-Plots\nStandardnormalverteilung\nkumulierte Wahrscheinlichkeitsfunktion\nWahrscheinlichkeiten und Intervalle mit pnorm und qnorm berechnen"
+  },
+  {
+    "objectID": "Uebersicht.html#regressionsmodelle",
+    "href": "Uebersicht.html#regressionsmodelle",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "",
+    "text": "Antwortvariable (=abhängige Variable)\nPrädiktorvariable (=unabhängige Variable)\n\n\n\n\nKoeffizienten:\n\ny-Achsenabschnitt\nSteigung\n\nModellformel: \\(y = b_{0} + b_{1} \\times x + e\\)\nleeres Modell: \\(y = b_{0}\\)\nResiduen\nBestimmtheitsmaß (\\(R^{2}\\))\nmultiple lineare Regression\n\nKoeffizienten\nAuswirkung auf Bedeutung des y-Achsenabschnitts\n\nkategoriale Variablen:\n\ncontrast coding\nsum coding\n\nModellanforderungen:\n\nKollinearität\nHomoskedaszitität\nNormalverteilung der Residuen\n\nInteraktionen\n\n\n\n\n\nGeneralisierte lineare Modelle und Kopplungsfunktion\nLogitfunktion als Kopplungsfunktion für binomiale Variablen\nLog odds (Logits)\n\n\n\n\n\n\nBestimmtheitsmaß (\\(R^{2}\\)) berechnen\nKorrelationskoeffizienten, wie z.B. Pearson’s R\nLog odds-Funktion"
+  },
+  {
+    "objectID": "Uebersicht.html#quellenangaben",
+    "href": "Uebersicht.html#quellenangaben",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Quellenangaben",
+    "text": "Quellenangaben"
+  },
+  {
+    "objectID": "Sitzung_9.html#übersicht",
+    "href": "Sitzung_9.html#übersicht",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersicht",
+    "text": "Übersicht"
+  },
+  {
+    "objectID": "Sitzung_9.html#statistik-zu-lernen-ist-ein-weg",
+    "href": "Sitzung_9.html#statistik-zu-lernen-ist-ein-weg",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Statistik zu lernen ist ein Weg",
+    "text": "Statistik zu lernen ist ein Weg\n\n\n\ninnerhalb kürzester Zeit in neue Daten reindenken, wird einfach wenn man sich länger mit einem Datensatz befasst"
+  },
+  {
+    "objectID": "Sitzung_9.html#nächstes-mal",
+    "href": "Sitzung_9.html#nächstes-mal",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Nächstes Mal",
+    "text": "Nächstes Mal\n\nAufgabenblatt 8: individuelles Feedback\nGemischte Modelle"
+  },
+  {
+    "objectID": "Sitzung_9.html#quellenangaben",
+    "href": "Sitzung_9.html#quellenangaben",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Quellenangaben",
+    "text": "Quellenangaben"
+  },
+  {
+    "objectID": "Sitzung_9.html#heute",
+    "href": "Sitzung_9.html#heute",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Heute",
+    "text": "Heute\n\nRückblick über bisher behandelte Inhalte\nProjektarbeit"
+  },
+  {
+    "objectID": "Sitzung_9.html#übersichtsdokument",
+    "href": "Sitzung_9.html#übersichtsdokument",
+    "title": "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik",
+    "section": "Übersichtsdokument",
+    "text": "Übersichtsdokument\nEine hilfreiche Funktion"
   }
 ]
