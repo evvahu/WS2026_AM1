@@ -74,7 +74,7 @@ bibliography: references.bib
 
 
 
-### Eine hilfreiche Funktion
+## Eine hilfreiche Funktion
 
 ```{r}
 

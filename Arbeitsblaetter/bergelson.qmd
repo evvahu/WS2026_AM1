@@ -1,6 +1,6 @@
 ---
 title: "WS26/27 AM1: Quantitative Linguistik: Eine Einführung in die Statistik"
-subtitle: "Projektarbeit: Everyday language input and production in 1,001 children from six continents [@bergelson2023]
+subtitle: "Projektarbeit: Everyday language input and production in 1,001 children from six continents [@bergelson2023]"
 author: "Eva Scheel"
 format:
   pdf:
